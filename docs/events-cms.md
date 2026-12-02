@@ -1,6 +1,6 @@
 # Events & promotions — CMS guide
 
-Open https://app.pagescms.org/github/arpanp1986/prathibha/main/file/events and create one event entry. Set status **Draft** while preparing, then **Published** to make it visible. Use an ISO date (YYYY-MM-DD) for event date, promotion dates and registration deadline. Times are interpreted as India calendar dates; the event date and deadline include the entire day. The optional time is display text, not an hourly cutoff.
+Open https://app.pagescms.org/github/byte-weavers/pratibha/main/file/events and create one event entry. Set status **Draft** while preparing, then **Published** to make it visible. Use an ISO date (YYYY-MM-DD) for event date, promotion dates and registration deadline. Times are interpreted as India calendar dates; the event date and deadline include the entire day. The optional time is display text, not an hourly cutoff.
 
 - Dedicated homepage feature: on by default for published upcoming events unless explicitly switched off.
 - Fourth slider slide: opt in; the earliest eligible event with a poster wins. Three programme slides always remain.

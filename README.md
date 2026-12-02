@@ -1,6 +1,6 @@
 # Pratibha Foundation website — migration preview
 
-Target: arpanp1986/prathibha. The original website and DNS settings remain unchanged. This is a review build, not a production cutover. The preview uses noindex metadata to discourage search indexing until approval.
+Target: byte-weavers/pratibha. The original website and DNS settings remain unchanged. This is a review build, not a production cutover. The preview uses noindex metadata to discourage search indexing until approval.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ Open http://localhost:8000. The source is content/*.json, assets/, scripts/build
 
 ## Publish
 
-In Settings → Pages, select GitHub Actions. Run the included workflow from the Actions tab. The expected project URL is https://arpanp1986.github.io/prathibha/ (not yet verified live). Review the preview before connecting any domain.
+In Settings → Pages, select GitHub Actions. Run the included workflow from the Actions tab. The expected project URL is https://byte-weavers.github.io/pratibha/ (not yet verified live). Review the preview before connecting any domain.
 
 ## Edit content and upload pictures
 
@@ -39,7 +39,7 @@ test_site.py checks 17 page outputs, internal link and asset targets, heading pr
 Three preview themes are supported: Community Roots (green/ivory editorial serif), Bright Futures (teal, centered wide hero), and Editorial (navy/marigold). The home page preview toolbar and `?theme=roots`, `?theme=hope`, `?theme=editorial` select a session-only look; the CMS Website settings > Published website theme sets the real default. Remove the preview toolbar before production.
 
 1. Visit https://app.pagescms.org/ and sign in using GitHub.
-2. Install/authorize the Pages CMS GitHub App for **arpanp1986/prathibha only**. This requires the repository owner's explicit approval.
+2. Install/authorize the Pages CMS GitHub App for **byte-weavers/pratibha only**. This requires the repository owner's explicit approval.
 3. Select the repository and main (or use a review branch for a first test edit).
 4. Open Homepage & slideshow; upload an approved picture to the media library, add alt text and caption, edit the slide list or interval (3–15 seconds), and save. CMS writes a commit. Review GitHub Actions before promoting.
 5. Test Website settings theme selection and saving a draft, then restore the approved value. Confirm nontechnical staff roles and least-privilege access. Do not enter any personal applicant or donor information in the repository.
@@ -119,3 +119,6 @@ Both failed runs (46864315888 and 46864467587) stopped at the legacy white H1 as
 
 ## Unified events & promotions
 Events CMS is the single source of truth for upcoming event cards, fourth slider position, announcement bars and optional modal. Existing 2025 event retained. All optional promotional surfaces except homepage feature default off. Runtime IST date checks and session-scoped dismissal; archive automatically updates. See `docs/events-cms.md`. No invented event, form integration or DNS changes.
+
+## Organization migration — 2026-12-02
+The active repository is now **byte-weavers/pratibha**. The original repository `arpanp1986/prathibha` remains unchanged as a rollback copy. Pinned source commit `0e492a1756cc26f687b9ae6cfff2774c1c733f67` and its ancestry were imported; all 144 source files were verified byte-for-byte before updating repository-specific links. The expected Pages URL is https://byte-weavers.github.io/pratibha/. Organization owner must enable Settings → Pages → GitHub Actions and authorize Pages CMS for the new repository. CMS deep link: https://app.pagescms.org/github/byte-weavers/pratibha/main/file/home. Do not edit both repositories. The existing production domain, DNS and form integration remain unchanged. Keep the old repository until the new Pages deployment and CMS edit round trip are verified. Workflow run history and third-party app authorization are repository-specific and are not transferred by Git history migration.

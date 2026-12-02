@@ -125,3 +125,6 @@ The active repository is now **byte-weavers/pratibha**. The original repository 
 
 ## Form setup resumed
 See `docs/forms-activation.md` for the owner activation checklist, private Google Forms responses and native response notifications, optional free-event registration template, and separate Razorpay registration for paid events. The account owner must run the script and supply public responder URLs. No response spreadsheet or new paid hosting is required for this initial setup. Historical event payment links are not reused.
+
+## Approved central response workbook
+Owner selected one private Google spreadsheet with separate native response tabs. The same Code.gs creates the three unpublished forms and links Volunteer Applications, Internship Applications and Contact Enquiries to Pratibha Foundation — Response Manager. Future free-event forms can be linked to their own tab in that workbook; no separate Apps Script projects. See docs/forms-activation.md. Google account authorization, access review, publication and signed-out tests remain pending. This supersedes the earlier no-spreadsheet decision.

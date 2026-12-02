@@ -26,3 +26,39 @@ delete volunteer.parameter.email;delete volunteer.parameters.email;delete volunt
 assert.equal(validate(volunteer).values[5],'Monday, Wednesday');
 volunteer.parameters.days=['Not a day'];assert.throws(()=>validate(volunteer));
 console.log('PASS: native form/backend schema parity, routing allow-list, validation, consent, spam trap and formula protection');
+
+ // Account lock, private ownership, fixed notification recipient and persistence
+ // tests use in-memory mocks; no real emails, Drive or Sheets calls.
+ const account='foundation.pratibha@gmail.com';
+ let effective=account, owner=account, sharing='PRIVATE', sent=[], quota=100, mailFailure=false;
+ ctx.Session={getEffectiveUser:()=>({getEmail:()=>effective})};
+ ctx.DriveApp={Access:{PRIVATE:'PRIVATE'},getFileById:()=>({getOwner:()=>({getEmail:()=>owner}),getSharingAccess:()=>sharing})};
+ ctx.MailApp={getRemainingDailyQuota:()=>quota,sendEmail:m=>{if(mailFailure)throw Error('mail unavailable');sent.push(m);}};
+ ctx.verifyExecutionAccount_();ctx.verifyPrivateWorkbook_('master');
+ effective='personal@example.org';assert.throws(()=>ctx.verifyExecutionAccount_());effective=account;
+ owner='personal@example.org';assert.throws(()=>ctx.verifyPrivateWorkbook_('master'));owner=account;
+ sharing='ANYONE';assert.throws(()=>ctx.verifyPrivateWorkbook_('master'));sharing='PRIVATE';
+ const data=validate(payload({message:'Private fixture message'}));
+ let rows=[Array.from(ctx.headers_(data.spec))];
+ const tab={getSheetId:()=>42,getFormUrl:()=>null,getLastRow:()=>rows.length,
+ getRange:(r,c,n,w)=>({getValues:()=>[rows[r-1]],createTextFinder:value=>({matchEntireCell:()=>({findNext:()=>rows.slice(1).find(row=>row[1]===value)||null})}),setValue:v=>{rows[r-1][c-1]=v;}}),
+ appendRow:row=>rows.push(Array.from(row))};
+ const workbook={getSheets:()=>[tab],getUrl:()=>'https://docs.google.com/spreadsheets/d/master/edit'};
+ ctx.LockService={getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>{}})};
+ ctx.PropertiesService={getScriptProperties:()=>({getProperty:k=>k==='website_response_manager_id'?'master':'42'})};
+ ctx.SpreadsheetApp={openById:()=>workbook,flush:()=>{}};
+ ctx.CacheService={getScriptCache:()=>({get:()=>0,put:()=>{}})};
+ ctx.Utilities={formatDate:()=>'202612022200'};
+ assert.equal(ctx.saveWebsiteSubmission_(data),'accepted');
+ assert.equal(rows.length,2);assert.equal(rows[1].at(-1),'Sent');
+ assert.equal(sent.length,1);assert.equal(sent[0].to,account);
+ assert(!sent[0].body.includes('Private fixture message'));
+ assert.equal(ctx.saveWebsiteSubmission_(data),'accepted');assert.equal(rows.length,2);assert.equal(sent.length,1);
+ quota=0;assert.equal(ctx.saveWebsiteSubmission_({...data,id:'22345678-1234-4123-8123-123456789abc'}),'accepted');
+ assert.equal(rows[2].at(-1),'Not sent — quota');assert.equal(sent.length,1);
+ quota=100;mailFailure=true;assert.equal(ctx.saveWebsiteSubmission_({...data,id:'32345678-1234-4123-8123-123456789abc'}),'accepted');
+ assert.equal(rows[3].at(-1),'Not sent — error');
+ effective='personal@example.org';assert.throws(()=>ctx.saveWebsiteSubmission_({...data,id:'42345678-1234-4123-8123-123456789abc'}));effective=account;
+ owner='personal@example.org';assert.throws(()=>ctx.saveWebsiteSubmission_({...data,id:'42345678-1234-4123-8123-123456789abc'}));owner=account;
+ sharing='ANYONE';assert.throws(()=>ctx.saveWebsiteSubmission_({...data,id:'42345678-1234-4123-8123-123456789abc'}));assert.equal(rows.length,4);
+ console.log('PASS: fixed foundation execution identity, restricted workbook ownership, save-before-notify, deduplication and mail failure isolation');

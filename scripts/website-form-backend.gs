@@ -152,22 +152,51 @@ const WEBSITE_FORMS = {
 };
 const WEBSITE_ORIGINS = ['https://byte-weavers.github.io','https://pratibhafoundation.org','https://www.pratibhafoundation.org'];
 const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const FOUNDATION_EMAIL = 'foundation.pratibha@gmail.com';
 const MASTER_KEY = 'website_response_manager_id';
 const TAB_PREFIX = 'website_response_tab_';
 
+function verifyExecutionAccount_() {
+  if(Session.getEffectiveUser().getEmail().toLowerCase()!==FOUNDATION_EMAIL)
+    throw new Error('Run this project as the confirmed foundation Google account.');
+}
+function verifyPrivateWorkbook_(id) {
+  const file=DriveApp.getFileById(id),owner=file.getOwner();
+  if(!owner||owner.getEmail().toLowerCase()!==FOUNDATION_EMAIL)
+    throw new Error('Response workbook is not owned by the foundation account.');
+  if(file.getSharingAccess()!==DriveApp.Access.PRIVATE)
+    throw new Error('Response workbook must have restricted sharing.');
+}
 function headers_(spec) {
-  return ['Received at (IST)','Submission reference',...spec.fields.map(f=>f[1]),'Consent'];
+  return ['Received at (IST)','Submission reference',...spec.fields.map(f=>f[1]),'Consent','Email notification'];
+}
+function notifyFoundation_(data,workbook,tab) {
+  // Send a minimal alert only; applicant data stays in the private spreadsheet.
+  // Called only for newly stored submissions, never for a duplicate reference.
+  try {
+    if(MailApp.getRemainingDailyQuota()<1)return 'Not sent — quota';
+    MailApp.sendEmail({
+      to: FOUNDATION_EMAIL,
+      subject: 'Pratibha Foundation — New '+data.spec.tab,
+      body: 'A new website submission has been recorded.\n\nCategory: '+data.spec.tab+
+        '\nReference: '+data.id+'\n\nReview the private response tab:\n'+workbook.getUrl()+'#gid='+tab.getSheetId(),
+      name: 'Pratibha Foundation Website'
+    });
+    return 'Sent';
+  }catch(error){return 'Not sent — error';}
 }
 function setupWebsiteForms() {
   // Setup is owner-only even when the project is deployed as a public web app.
-  const active=Session.getActiveUser().getEmail();
-  if(!active || active!==Session.getEffectiveUser().getEmail()) throw new Error('Run setup from the authorised account in the Apps Script editor.');
+  verifyExecutionAccount_();
+  const active=Session.getActiveUser().getEmail().toLowerCase();
+  if(active!==FOUNDATION_EMAIL) throw new Error('Run setup from the confirmed foundation account in the Apps Script editor.');
   const lock=LockService.getScriptLock();lock.waitLock(30000);
   try {
     const props=PropertiesService.getScriptProperties();
     const saved=props.getProperty(MASTER_KEY);
     if(!saved&&props.getProperty('response_manager_spreadsheet_id')) throw new Error('An earlier Google Forms response workbook already exists in this project. Review it before creating a new one; no existing data was modified.');
     const workbook=saved?SpreadsheetApp.openById(saved):SpreadsheetApp.create('Pratibha Foundation — Response Manager');
+    verifyPrivateWorkbook_(workbook.getId());
     if(!saved)props.setProperty(MASTER_KEY,workbook.getId());
     workbook.setSpreadsheetTimeZone('Asia/Kolkata');
     for(const [kind,spec] of Object.entries(WEBSITE_FORMS)){
@@ -183,12 +212,18 @@ function setupWebsiteForms() {
         tab.setFrozenRows(1);tab.setColumnWidth(1,170);tab.setColumnWidth(2,260);
       }else{
         const actual=tab.getRange(1,1,1,expected.length).getValues()[0];
-        if(JSON.stringify(actual)!==JSON.stringify(expected))throw new Error('Existing headers do not match '+spec.tab+'. No rows overwritten.');
+        if(JSON.stringify(actual)!==JSON.stringify(expected)){
+          // Upgrade the earlier native-form schema only when the new column is unused.
+          if(tab.getLastColumn()===expected.length-1&&actual[expected.length-1]===''&&JSON.stringify(actual.slice(0,-1))===JSON.stringify(expected.slice(0,-1))){
+            tab.getRange(1,expected.length).setValue('Email notification').setFontWeight('bold').setBackground('#132c40').setFontColor('#ffffff');
+          }else throw new Error('Existing headers do not match '+spec.tab+'. No rows overwritten.');
+        }
       }
       props.setProperty(TAB_PREFIX+kind,String(tab.getSheetId()));
     }
     const empty=workbook.getSheetByName('Sheet1');
     if(empty&&empty.getLastRow()===0&&workbook.getSheets().length>1)workbook.deleteSheet(empty);
+    console.log('Verified spreadsheet owner and notification recipient: '+FOUNDATION_EMAIL);
     console.log('Private Response Manager: '+workbook.getUrl());
     console.log('Setup complete. Deploy as Web app, execute as Me, access Anyone. Copy only the public /exec URL to CMS.');
     // Do not return workbook identifiers or response data to a public client.
@@ -226,11 +261,13 @@ function validateWebsiteSubmission_(event){
   return {kind,spec,id:p.request_id,origin:p.reply_origin,values};
 }
 function saveWebsiteSubmission_(data){
+  verifyExecutionAccount_();
   const lock=LockService.getScriptLock();
   if(!lock.tryLock(10000))return 'busy';
   try{
     const props=PropertiesService.getScriptProperties(),masterId=props.getProperty(MASTER_KEY),tabId=props.getProperty(TAB_PREFIX+data.kind);
     if(!masterId||!tabId)return 'unavailable';
+    verifyPrivateWorkbook_(masterId);
     const workbook=SpreadsheetApp.openById(masterId),tab=workbook.getSheets().find(s=>String(s.getSheetId())===tabId);
     if(!tab||tab.getFormUrl())return 'unavailable';
     const expected=headers_(data.spec);
@@ -242,8 +279,16 @@ function saveWebsiteSubmission_(data){
     const count=Number(cache.get(key)||0);
     if(count>=20)return 'busy';
     cache.put(key,String(count+1),120);
-    tab.appendRow([new Date(),data.id,...data.values,'Yes']);
+    tab.appendRow([new Date(),data.id,...data.values,'Yes','Pending']);
     SpreadsheetApp.flush();
+    // A notification failure must not undo or misreport a saved submission.
+    // The row is authoritative; no automatic repeat emails for retries.
+    try{
+      const savedRow=tab.getLastRow();
+      const notification=notifyFoundation_(data,workbook,tab);
+      tab.getRange(savedRow,expected.length).setValue(notification);
+      SpreadsheetApp.flush();
+    }catch(error){console.warn('Notification status update incomplete; inspect private response tab.');}
     return 'accepted';
   }finally{lock.releaseLock();}
 }

@@ -136,3 +136,6 @@ The owner requested theme-matched forms with no redirect to the retiring WordPre
 
 ## Single submission action per form
 Owner approved removal of the secondary Email the foundation button from all three native forms. Keep one clear Submit application or Send enquiry button; preserve Contact Us email/phone outside the form. Backend activation and email notifications remain pending. See docs/SESSION_HANDOFF.md.
+
+## Confirmed account and notification
+Owner confirmed foundation.pratibha@gmail.com. The native backend requires this effective account and verifies actual private workbook ownership and restricted sharing; minimal MailApp alerts to that account are sent after persisting new rows. The notification status column records delivery attempts. No applicant details in alert; failures preserve rows. Actual account authorization, delivery and submission checks remain pending. Use the updated website-form-backend.gs, not the historical Google Forms script.

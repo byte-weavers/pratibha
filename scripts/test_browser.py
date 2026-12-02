@@ -83,7 +83,11 @@ try:
                         form=page.locator('main .website-form')
                         expect(form).to_have_count(1)
                         expect(form.get_by_label('Full name')).to_be_visible()
-                        expect(form.get_by_role('link',name='Email the foundation')).to_be_visible()
+                        expect(form.get_by_role('button')).to_have_count(1)
+                        expect(form.locator('.website-submit')).to_have_text('Send enquiry' if path=='contact' else 'Submit application')
+                        expect(form.locator('a[href^="mailto:"]')).to_have_count(0)
+                        if path=='contact':
+                            assert page.locator('main a[href^="mailto:"]').count()>0, 'Direct contact email must remain available'
                         expect(form.locator('[name="consent"]')).to_be_visible()
                         expect(page.locator('.legacy-form-link')).to_have_count(0)
                         import re

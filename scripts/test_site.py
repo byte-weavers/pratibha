@@ -262,7 +262,11 @@ for slug,spec in schema.items():
     assert parser.button and 'disabled' in parser.button
     assert ('action' in parser.form)==configured
     assert 'legacy-form-link' not in html and f'https://pratibhafoundation.org/{slug}/' not in html
-    assert 'Email the foundation' in html
+    assert 'Email the foundation' not in html
+    assert html.count('class="btn solid website-submit"')==1,slug
+    assert ('Send enquiry' if slug=='contact' else 'Submit application') in html
+    if slug=='contact':
+        assert 'mailto:' in html, 'Keep direct email on Contact Us page'
 print('PASS: native website forms, correct fields, no old-site redirect, safe disabled state')
 
 # Events are the single source of all public promotions; draft data never reaches HTML.

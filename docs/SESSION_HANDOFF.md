@@ -7,7 +7,7 @@
 
 The approved website redesign, CMS, events system and three native website forms have been implemented in the new organization repository. The latest website deployment is GREEN. The remaining immediate task is to activate and test the **native website forms → one private Google Sheets workbook** integration from the foundation's own Google account.
 
-**Stop point:** the user agreed that forms must be integrated into the new website's own design, not redirect to the original WordPress website or to a Google Forms UI. The replacement backend is ready in `scripts/website-form-backend.gs`. The owner has not confirmed running it, creating the private workbook or deploying the endpoint. The CMS setting `website_form_endpoint` is absent/blank. Native form submit buttons remain disabled and the email fallback remains available.
+**Stop point:** the user agreed that forms must be integrated into the new website's own design, not redirect to the original WordPress website or to a Google Forms UI. The replacement backend is ready in `scripts/website-form-backend.gs`. The owner has not confirmed running it, creating the private workbook or deploying the endpoint. The CMS setting `website_form_endpoint` is absent/blank. Native form submit buttons remain disabled until activation. Owner approved one submission button per form; secondary Email the foundation buttons removed. Direct email/phone remain on Contact Us. The intended workflow is to save each response, notify the foundation and confirm receipt; notification implementation and address confirmation are still pending.
 
 Resume by checking current repository HEAD and latest Actions status, then determine whether the owner has run the new script. If not, guide the owner through Section 5. If already run, request only the public Apps Script /exec URL, configure it and proceed with signed-out dummy submission verification. Do not ask the owner to repeat setup steps already completed.
 
@@ -97,6 +97,10 @@ All require consent. Each response row includes IST received timestamp, unique s
 ### Technical details and known limitations
 
 `scripts/build.py` renders native forms; `assets/forms.css` and `assets/forms.js` style and manage them. Form posts to hidden iframe; server validates `form_kind` against allow-list, UUID, origin field, expected field set, max lengths, email, phone, date and weekdays, consent and honeypot. Apps Script uses lock, reference deduplication, sheet ID routing and safe literal cell values. Client waits for matching UUID acknowledgement from approved Google origin; 30-second timeout preserves entries. Approved origins: https://byte-weavers.github.io, https://pratibhafoundation.org, https://www.pratibhafoundation.org. Origin field is not authentication. The public endpoint is inherently exposed; coarse 20/minute global rate guard and honeypot are basic protections, not a robust CAPTCHA. Review stronger spam control before production/high-volume campaigns. No automatic email notification or event-specific native form yet. Do not log personal details. No secrets in GitHub. Actual Google web app response behaviour still needs owner testing.
+
+### Single-action UX — owner approved 2 December 2026
+
+Volunteer and Internship each display only **Submit application**; Contact displays only **Send enquiry**. No secondary mailto button inside any of the three forms. Direct email and phone remain on the Contact Us page. Unconfigured and error messages point users to Contact Us without suggesting a second submission route. This is a presentation-only change; no new email delivery or backend activation is implied. Regression tests assert one submit action and no form-level mailto links.
 
 ## 6. Engineering and deployment workflow
 

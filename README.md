@@ -133,3 +133,6 @@ Owner selected one private Google spreadsheet with separate native response tabs
 
 ## Native website form decision
 The owner requested theme-matched forms with no redirect to the retiring WordPress host. Volunteer, internship and contact now use native website forms; the proposed Apps Script backend writes directly into the three private master spreadsheet tabs. The existing Google Forms creation script is retained but superseded for permanent forms. See `docs/native-forms-activation.md`. Public submissions stay disabled until an authorized /exec URL is configured and verified in signed-out browsers. No Google resources were created or migrated by ChatGPT.
+
+## Single submission action per form
+Owner approved removal of the secondary Email the foundation button from all three native forms. Keep one clear Submit application or Send enquiry button; preserve Contact Us email/phone outside the form. Backend activation and email notifications remain pending. See docs/SESSION_HANDOFF.md.

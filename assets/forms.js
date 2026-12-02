@@ -5,7 +5,7 @@ document.querySelectorAll('.website-form').forEach(form=>{
  const wrapper=form.closest('.form-entry');
  const configured=wrapper.dataset.formState==='configured';
  if(!configured)return;
- if(!window.crypto||typeof crypto.randomUUID!=='function'){message.textContent='Online submission is unavailable in this browser. Please email the foundation.';return;}
+ if(!window.crypto||typeof crypto.randomUUID!=='function'){message.textContent='Online submission is unavailable in this browser. Please use our Contact Us page.';return;}
  const request=form.elements.request_id,origin=form.elements.reply_origin;
  let pending=false,timer=null;
  function status(text,error=false){message.textContent=text;message.dataset.state=error?'error':'info';}
@@ -20,7 +20,7 @@ document.querySelectorAll('.website-form').forEach(form=>{
    origin.value=location.origin;
    pending=true;button.disabled=true;form.setAttribute('aria-busy','true');
    status('Sending your details…');
-   timer=setTimeout(()=>{stop();status('We could not confirm receipt. Please retry with the same details, or email the foundation. Your entries have been kept.',true);},30000);
+   timer=setTimeout(()=>{stop();status('We could not confirm receipt. Please retry with the same details, or use our Contact Us page. Your entries have been kept.',true);},30000);
  });
  window.addEventListener('message',event=>{
    if(!pending||!request.value||!event.data||event.data.type!=='pratibha-form-result'||event.data.requestId!==request.value)return;
@@ -31,7 +31,7 @@ document.querySelectorAll('.website-form').forEach(form=>{
    }else if(result==='invalid'){
      request.value='';status('Please check your entries and try again.',true);
    }else if(result==='busy'||result==='unavailable'){
-     status('Online submissions are temporarily unavailable. Please retry or contact the foundation by email.',true);
+     status('Online submissions are temporarily unavailable. Please retry or use our Contact Us page.',true);
    }else status('Receipt could not be confirmed. Please retry with the same details.',true);
  });
 });

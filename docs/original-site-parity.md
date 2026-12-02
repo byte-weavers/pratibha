@@ -41,3 +41,6 @@ Original public volunteer, internship and contact form fields reconfirmed on 202
 Owner approved one master response workbook with distinct native Google Forms response tabs. Script updated; creation, authorization, permissions and real submission tests remain pending in the foundation account. This supersedes the earlier spreadsheet deferral.
 
 The three permanent website forms have been changed to native theme-matched HTML and no longer redirect to the original website. A private direct-to-Sheets Apps Script backend is prepared; actual deployment, owner approval, privacy review and signed-out end-to-end submissions remain pending. No DNS changes.
+
+## Current checkpoint — 2 December 2026
+See [SESSION_HANDOFF.md](SESSION_HANDOFF.md) for authoritative current status. Permanent forms are now native HTML; no old-site redirects. Full browser tests and Pages deployment passed run 46929202678; actual backend activation and signed-out submission checks remain pending. All three promotion settings and homepage feature are enabled for the owner’s current test event, whose 2026 date still conflicts with 2025 title/description; confirm or archive before launch. This supersedes earlier statements about old-form links and archived event state above.

@@ -1,0 +1,139 @@
+# Pratibha Foundation website — SESSION HANDOFF
+
+**Updated:** 2 December 2026 (IST)  
+**Purpose:** authoritative continuation checkpoint for any future ChatGPT session or developer. Read this first; earlier README entries and historical notes record decisions that may have been superseded. Do not restart design or revert to older form architecture.
+
+## 1. Resume here — highest priority
+
+The approved website redesign, CMS, events system and three native website forms have been implemented in the new organization repository. The latest website deployment is GREEN. The remaining immediate task is to activate and test the **native website forms → one private Google Sheets workbook** integration from the foundation's own Google account.
+
+**Stop point:** the user agreed that forms must be integrated into the new website's own design, not redirect to the original WordPress website or to a Google Forms UI. The replacement backend is ready in `scripts/website-form-backend.gs`. The owner has not confirmed running it, creating the private workbook or deploying the endpoint. The CMS setting `website_form_endpoint` is absent/blank. Native form submit buttons remain disabled and the email fallback remains available.
+
+Resume by checking current repository HEAD and latest Actions status, then determine whether the owner has run the new script. If not, guide the owner through Section 5. If already run, request only the public Apps Script /exec URL, configure it and proceed with signed-out dummy submission verification. Do not ask the owner to repeat setup steps already completed.
+
+## 2. Repository, hosting and links
+
+| Resource | Current location |
+|---|---|
+| Active GitHub repository | https://github.com/byte-weavers/pratibha |
+| Active branch | main |
+| Preview website | https://byte-weavers.github.io/pratibha/ |
+| Build/deployment status | https://github.com/byte-weavers/pratibha/actions |
+| GitHub Pages settings | https://github.com/byte-weavers/pratibha/settings/pages |
+| CMS entry point | https://app.pagescms.org/ |
+| CMS homepage | https://app.pagescms.org/github/byte-weavers/pratibha/main/file/home |
+| CMS settings | https://app.pagescms.org/github/byte-weavers/pratibha/main/file/settings |
+| CMS events | https://app.pagescms.org/github/byte-weavers/pratibha/main/file/events |
+| CMS gallery | https://app.pagescms.org/github/byte-weavers/pratibha/main/file/gallery |
+| CMS team | https://app.pagescms.org/github/byte-weavers/pratibha/main/file/team |
+| Original production site | https://pratibhafoundation.org/ |
+| Old backup repository | https://github.com/arpanp1986/prathibha |
+| Owner activation guide | [Native forms](native-forms-activation.md) |
+| New Apps Script (raw) | https://raw.githubusercontent.com/byte-weavers/pratibha/main/scripts/website-form-backend.gs |
+
+Migration from the personal repository to the organization preserved the pinned source commit `0e492a1756cc26f687b9ae6cfff2774c1c733f67`, its main history and all 144 source file hashes before repository-specific URL updates. Keep old repository as rollback backup; no further edits there. Old workflow run history and historical review branch stayed in old repository. A new repository's Pages CMS GitHub App authorization is separate; authenticated CMS edit round trip in the organization repo still needs verification if not already done by owner.
+
+**Cost decision:** static public GitHub Pages and standard GitHub-hosted Actions, Pages CMS, HTTPS, and Apps Script/Sheets within current free service limits. No paid application server, PHP, WordPress backend or database. Domain renewal remains a cost, and optional email/payment/provider fees or quota changes may apply. The production domain and DNS remain unchanged; do not cancel old hosting until cutover gates pass. Confirm DNS can be managed independently of hosting.
+
+## 3. Verified checkpoint
+
+At the start of this handoff, active main HEAD was `4c5a0082ec4855e7ae5af12e6bcd2e62869b89f0`.
+
+- [Workflow 46929202678](https://github.com/byte-weavers/pratibha/actions/runs/46929202678) completed successfully, both build and deploy. GitHub reported updated at 2026-12-02 16:52:24 UTC (22:22:24 IST).
+- Build: 17 pages, structural links/assets/headings/IDs/alt attributes and CMS schema.
+- Full browser suite: 153 page-layout combinations (17 pages × 3 themes × 3 viewport widths).
+- Passed: carousel navigation, pause/play, CMS default theme, search, gallery filters, actual CMS event classification with/without JS, event IST date boundaries, archive, popup dismissal and mobile layout.
+- Passed: native form fields, removal of old redirects, unconfigured disabled state, frontend/backend schema parity, routing allow-list, required fields/consent, spam trap and formula protection.
+- Passed: simulated Google acknowledgement and in-page form submission.
+- **Not verified:** real Apps Script deployment, real Google response storage, actual acknowledgement in signed-out Chrome/Safari/mobile, email alerts, or production-domain operation. Simulated tests do not establish external service success.
+
+This checkpoint precedes the documentation-only handoff commit. Recheck CI whenever resuming; do not rely on the pinned green run if a later commit exists.
+
+## 4. Approved product and implementation decisions
+
+### Website and CMS
+
+- NGO-first Editorial theme is the published default (navy #132C40, marigold #F6BF4D, ivory #F8F5EE, restrained terracotta). User rejected a photography-led theme. Retain Roots and Hope only as optional CMS/QA layouts; no public theme comparison toolbar.
+- Maintain legible typography, proper page margins, compact headings, mobile-friendly 44px controls, no horizontal overflow. Major programme headings appear in attractive panels; their activity subtopics are grouped as ordered lists, not standalone oversized cards. No unwanted vertical connector line.
+- Home hybrid carousel: three permanent programme messages for SKY (education), SWWA (women's empowerment), COAT (community development). Optional fourth event slide. Default rotation 12 seconds desktop, manual mobile/reduced motion, hover/focus pauses, manual selection pauses, keyboard/swipe, lazy subsequent photos. Approved design and content should not be changed casually.
+- Global top-right Donate now button and footer donate/volunteer invitation. Donation URL is the original public Razorpay link https://rzp.io/l/t3OSu3Qa8; merchant identity, live checkout and receipt process are not verified.
+- Four impact counts as currently configured: 33,500+ children; 750+ women; 35+ villages; 850+ volunteers. Seven supporter logos in settings: SBI, Sahiyar, Trent Limited, Prakash Chemicals International, Inorbit, Centre Square, The Pollination Project. Owner to verify latest numbers/logo labels.
+- 15 gallery albums, 82 original gallery photographs. 102 original public media downloads were validated and localized, plus archived test SVGs and other uploads. Photos no longer require old WordPress host. Team portraits intentionally removed from rendered team page; optional CMS upload remains, original assets retained in public Git history. Confirm publication consent, especially child images, and remove private/unapproved assets if needed.
+- CMS uses `.pages.yml` and JSON in `content/`; uploads stored under `uploads/`. Gallery supports multiple image upload/selection, programme image arrays use first valid image, team photo optional. Never store submissions, credentials, payment records or private images in public repo. Draft CMS entries are hidden from generated site, not confidential.
+- Source pages include original 11 main routes plus events, stories, partnerships, donate, admin and search. Original content has been edited for clarity; not a complete verbatim WordPress export. Direct manual parity and consent review remain launch gates.
+
+### Events and promotions
+
+One event entry in `content/events.json` controls the Events page, dedicated homepage feature (default on for published eligible events), fourth slide (opt in; one earliest eligible event with photo), announcement bar (opt in; one visible at a time) and modal (opt in; homepage after 2.5s if no competing interaction, once per event per browser session). Start/end/deadline dates are inclusive IST dates; promotion defaults immediately until event date. Time field is display only. Runtime refresh at least once/minute and on tab visibility. Past event status forces archival; Draft/Cancelled excluded. Registration button disappears after deadline, but external provider must also close registration. Initial HTML uses build-date IST; JS keeps it current without new deployment. Without JS the build-date status stays until next build and registration is inactive.
+
+**Current actual CMS data needs correction before launch:** entry ID `pratibha-2025-painting` is Published with date 2026-12-25, deadline 2026-12-24, all four promotion flags true, no registration URL. Title “Pratibha ’25 – प्रकृति के रंग” and description still refer to 25 December 2025. Treat as the owner's test configuration, not a confirmed 2026 announcement. Ask owner to restore genuine historical event and/or supply real new event details before launch; don't silently change current CMS edits. Historical event payment link must not be reused for new event. Free native event forms are future extension (event-specific fields, minors/guardian consent). Paid event registration can use verified event-specific Razorpay link.
+
+## 5. Native forms — exact next steps
+
+**Approved replacement architecture:** one set of native HTML forms in the website, one Apps Script web app, one private Google Sheets workbook. Do NOT run older `scripts/create-foundation-forms.gs` for these permanent forms; that earlier approach created Google Forms and is superseded. If the owner already ran it, preserve its data and agree on migration rather than overwrite or create duplicate workbooks.
+
+### Form mapping
+
+| Page / form_kind | Private sheet tab | Fields |
+|---|---|---|
+| /volunteer/ — volunteer | Volunteer Applications | Full name, optional address, phone, qualification, optional current organisation, available weekdays, skills/interests |
+| /internship-program/ — internship-program | Internship Applications | Full name, optional address, phone, qualification, university/institution, duration, preferred starting date |
+| /contact/ — contact | Contact Enquiries | Full name, email, optional phone, enquiry message |
+
+All require consent. Each response row includes IST received timestamp, unique submission reference, fields and consent. One master workbook is titled **Pratibha Foundation — Response Manager**. The exact schema is `scripts/website-form-fields.json` and `WEBSITE_FORMS` in `scripts/website-form-backend.gs`; Node test verifies schema parity. No Google Form title or Google Form ID is used now.
+
+### Owner activation checklist
+
+- [ ] Confirm the foundation-controlled Google account. Current site setting and original website list `foundation.pratibha@gmail.com`. User earlier mentioned `pratibha.foundation@gmail.com`; confirm correct address, don't assume both equivalent.
+- [ ] Open https://script.google.com/ under that account; use one new or unused Apps Script project. Paste the latest raw `website-form-backend.gs` into Code.gs. If the earlier project has data, do not replace it without reviewing existing records.
+- [ ] Run `setupWebsiteForms` in Apps Script editor; authorize Sheets access. Verify the three tabs in one private workbook, only authorized staff have access. Saved properties `website_response_manager_id` and `website_response_tab_<form_kind>` preserve stable workbook/tab IDs. Script refuses existing mismatched headers/native Forms tabs.
+- [ ] Deploy → New deployment → Web app; Execute as Me; access Anyone (including signed-out users if allowed by account). Copy only public URL ending /exec, not /dev. Do not share editor/private workbook links, secrets or applicant details in chat/CMS/GitHub.
+- [ ] Configure Pages CMS website settings field `website_form_endpoint` with exact public HTTPS `https://script.google.com/macros/s/.../exec`; save and verify Actions build/deploy.
+- [ ] Signed-out test all three website pages using dummy data. Confirm each new row lands only in intended tab, one row per reference, acknowledgement appears only after actual receipt, no redirect to old website or Google Forms. Test mobile, Safari, Chrome, offline/timeout/retry, invalid values, consent, optional fields, weekday selection, duplicate requests, malicious/formula-leading input.
+- [ ] If real Google iframe response fails, diagnose response origin/sandbox/privacy restrictions; do not report success from iframe load or opaque response alone. Keep form disabled until end-to-end is reliable. Remove dummy data.
+- [ ] Configure and test owner-only email notifications if required (not implemented yet). Review quotas and spam control, privacy notice, retention and access. All tabs share workbook access permissions, not independent private staff groups.
+- [ ] For future free event, design an event-specific native form and approved field schema plus event-specific response tab; paid event provider separately verified. This feature is not yet implemented.
+
+### Technical details and known limitations
+
+`scripts/build.py` renders native forms; `assets/forms.css` and `assets/forms.js` style and manage them. Form posts to hidden iframe; server validates `form_kind` against allow-list, UUID, origin field, expected field set, max lengths, email, phone, date and weekdays, consent and honeypot. Apps Script uses lock, reference deduplication, sheet ID routing and safe literal cell values. Client waits for matching UUID acknowledgement from approved Google origin; 30-second timeout preserves entries. Approved origins: https://byte-weavers.github.io, https://pratibhafoundation.org, https://www.pratibhafoundation.org. Origin field is not authentication. The public endpoint is inherently exposed; coarse 20/minute global rate guard and honeypot are basic protections, not a robust CAPTCHA. Review stronger spam control before production/high-volume campaigns. No automatic email notification or event-specific native form yet. Do not log personal details. No secrets in GitHub. Actual Google web app response behaviour still needs owner testing.
+
+## 6. Engineering and deployment workflow
+
+- Python 3.12 static generator using standard library, no build-time network requests. GitHub Actions workflow `.github/workflows/deploy.yml` runs structural tests, Node backend validation and Playwright Chromium browser tests, uploads dist and publishes Pages. `dist/` is generated; edit source, not generated pages.
+- Local checks from repo root: `python scripts/build.py`; `python scripts/test_site.py`; `node scripts/test_website_forms.js`; install pinned Playwright via `python -m pip install -r requirements-ci.txt` and `python -m playwright install chromium`; `python scripts/test_browser.py`. Preview: `python -m http.server 8000 --directory dist`. Node is for tests only, not a website runtime.
+- Deployment profile compares cumulative diff against last successful deploy. Pure content JSON and image edits with unchanged theme take fast profile (34 page-layout cases); code/CMS/theme/manual/no safe baseline takes full (153). Interaction tests always run. Browser cache and pip cache minimize latency. Full screenshot artifact retained 14 days. Ordinary navigation tests simulate already-dismissed real CMS popups, while dedicated fixtures test actual opening/dismissal; do not disable production popup or remove coverage.
+- First check latest Actions run and job logs. Fix underlying bug, not just weaken assertions. Avoid deploying unverified claims. After a commit, report build vs deploy individually; verify both before saying deployment is green.
+- GitHub CMS may edit concurrently. Fetch latest main HEAD and tree before writing; use optimistic expected SHA on ref updates or normal conflict-safe Git. Preserve concurrent owner content edits, do not overwrite full JSON from stale snapshots. Keep changes scoped to `byte-weavers/pratibha`. Record decisions and update this handoff as work advances. Do not delete backup repository or change DNS without explicit authorization.
+
+## 7. Remaining launch gates (not complete)
+
+| Priority | Task | State |
+|---|---|---|
+| P0 | Activate private response workbook and public Apps Script endpoint | Pending owner action |
+| P0 | Signed-out actual submissions and mobile/Safari acknowledgement | Pending |
+| P0 | Verify correct foundation Gmail address and notifications | Pending |
+| P0 | Replace/archive event test entry; confirm any real upcoming event | Pending owner confirmation |
+| P0 | Verify donation recipient, checkout, receipt/refund process | Pending; no payment attempted |
+| P0 | Privacy/terms/refund notices, retention, staff access, photo/child consent | Pending |
+| P0 | Export/backup original WP content/media/form records privately | Pending |
+| P0 | Domain registrar, DNS ownership/hosting independence, email/MX verification | Pending |
+| P1 | New organization CMS authorization and authenticated edit/save/deploy round trip | Confirm owner status |
+| P1 | Original site content parity, social account URLs, manual accessibility and Safari review | Pending |
+| P1 | Free event native registration workflow and provider cutoff | Future event-specific work |
+
+DNS must remain untouched until approved final cutover. When authorized, configure custom domain in GitHub Pages, verify domain ownership, check existing records and preserve mail/TXT records, set apex A records and www CNAME according to current official GitHub documentation, enable HTTPS, test both hostnames and forms/payment, verify noindex removal only upon production launch, and have rollback plan before cancelling old hosting. Do not assume registrar or email settings; inspect them. Existing Gmail mailbox is independent of site hosting if confirmed.
+
+## 8. Source of truth and continuation prompt
+
+- This handoff is the latest consolidated decision/status checkpoint.
+- [Native forms activation](native-forms-activation.md) is the current detailed setup guide.
+- [Events CMS](events-cms.md) describes runtime event rules.
+- [Original site parity](original-site-parity.md) records remaining launch checks and historical migration context.
+- README includes historical decisions; do not treat older superseded entries as current.
+- `scripts/create-foundation-forms.gs` and [old form activation guide](forms-activation.md) are retained as historical alternative, not current permanent form flow.
+
+**Copy this into a new chat:**
+
+> Continue the Pratibha Foundation website from https://github.com/byte-weavers/pratibha/blob/main/docs/SESSION_HANDOFF.md. Read the handoff and latest repository state, check GitHub Actions, and resume native website form activation using one Apps Script backend and one private Google Sheets workbook with separate response tabs. Preserve the approved Editorial theme, current CMS content and event lifecycle. Do not run the old Google Forms creation script or change DNS. Continue from the first incomplete step, verify actual outcomes and update the handoff when progress is made.
+

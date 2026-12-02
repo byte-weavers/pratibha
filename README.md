@@ -1,5 +1,7 @@
 # Pratibha Foundation website — migration preview
 
+**Start here:** [SESSION_HANDOFF.md](docs/SESSION_HANDOFF.md) is the latest consolidated project status, approved decisions, resume instructions and launch gates. Historical README entries below may be superseded. Current permanent form setup is [native website forms](docs/native-forms-activation.md), not the earlier Google Forms creation flow.
+
 Target: byte-weavers/pratibha. The original website and DNS settings remain unchanged. This is a review build, not a production cutover. The preview uses noindex metadata to discourage search indexing until approval.
 
 ## Run locally

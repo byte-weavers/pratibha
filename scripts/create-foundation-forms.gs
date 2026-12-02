@@ -1,6 +1,7 @@
 /**
  * Run ONCE under the foundation's own Google account at script.google.com.
  * Creates UNPUBLISHED Google Forms, not public response spreadsheets.
+ * Optional createFreeEventTemplate creates an unpublished reusable template.
  * Review fields, privacy notice and responder permissions before publishing.
  * No triggers, emails, payments or public data stores are created.
  */
@@ -30,6 +31,30 @@ function createFoundationForms() {
          ['phone','Phone number',false],['paragraph','Your enquiry',true]
        ]}
     ];
+    return createDraftForms_(specs,props);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Optional: create ONE unpublished generic template for free events only.
+ * Duplicate it in Google Forms and customize each real event before publishing.
+ * Do not publish the template itself or use it to collect a fee.
+ */
+function createFreeEventTemplate() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    return createDraftForms_([{
+      key:'free_event_template',title:'Pratibha Foundation — FREE EVENT REGISTRATION TEMPLATE (draft)',
+      questions:[['text','Participant name',true],['text','Contact person / parent or guardian (if participant is a minor)',true],['email','Contact email address',true],['phone','Contact phone number',true]]
+    }],PropertiesService.getScriptProperties());
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function createDraftForms_(specs,props) {
     const results={};
     for(const spec of specs) {
       const stored=props.getProperty(spec.key);
@@ -68,7 +93,4 @@ function createFoundationForms() {
     // Only setup URLs are logged. Never log applicant data.
     console.log(JSON.stringify(results,null,2));
     return results;
-  } finally {
-    lock.releaseLock();
-  }
 }

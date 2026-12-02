@@ -34,3 +34,6 @@ Approved hybrid programme carousel replaces the image-only rotation; three exist
 
 ## Event management enhancement
 One Events CMS entry manages event details, upcoming homepage area and optional promotions. The original historic event remains archived; no current event has been announced. External registration links and final forms remain owner-verified integration gates.
+
+## Form integration resumed
+Original public volunteer, internship and contact form fields reconfirmed on 2026-12-02. The original event registration linked to a historical Razorpay page, not a verified active form for a future event. The foundation-owned Apps Script creates three unpublished forms, plus an optional separate free-event template; actual provider activation and response/notification checks require the owner's Google/Razorpay account. No new responder URL has yet been configured. DNS remains unchanged.

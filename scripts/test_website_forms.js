@@ -62,3 +62,29 @@ console.log('PASS: native form/backend schema parity, routing allow-list, valida
  owner='personal@example.org';assert.throws(()=>ctx.saveWebsiteSubmission_({...data,id:'42345678-1234-4123-8123-123456789abc'}));owner=account;
  sharing='ANYONE';assert.throws(()=>ctx.saveWebsiteSubmission_({...data,id:'42345678-1234-4123-8123-123456789abc'}));assert.equal(rows.length,4);
  console.log('PASS: fixed foundation execution identity, restricted workbook ownership, save-before-notify, deduplication and mail failure isolation');
+
+ // Partnership-specific validation and independent response-tab routing.
+ const partnerFields={form_kind:'partnerships',organisation:'CI organisation',full_name:'CI contact',designation:'Coordinator',email:'partner@example.org',phone:'9426233488',partnership_type:'Corporate CSR',message:'CI collaboration'};
+ const partner=validate(payload(partnerFields));
+ assert.equal(partner.spec.tab,'Partnership Enquiries');
+ assert.equal(partner.values[5],'Corporate CSR');
+ assert.throws(()=>validate(payload({...partnerFields,partnership_type:'Unapproved option'})));
+ assert.throws(()=>validate(payload({...partnerFields,partnership_type:''})));
+ assert.throws(()=>validate(payload({...partnerFields,organisation:''})));
+ assert.throws(()=>validate(payload({...partnerFields,phone:''})));
+ assert.equal(validate(payload({...partnerFields,designation:''})).values[2],'');
+ const partnerRows=[Array.from(ctx.headers_(partner.spec))];
+ const partnerTab={getSheetId:()=>43,getFormUrl:()=>null,getLastRow:()=>partnerRows.length,
+ getRange:(r,c,n,w)=>({getValues:()=>[partnerRows[r-1]],createTextFinder:value=>({matchEntireCell:()=>({findNext:()=>partnerRows.slice(1).find(row=>row[1]===value)||null})}),setValue:v=>{partnerRows[r-1][c-1]=v;}}),
+ appendRow:row=>partnerRows.push(Array.from(row))};
+ sharing='PRIVATE';mailFailure=false;
+ workbook.getSheets=()=>[tab,partnerTab];
+ ctx.PropertiesService={getScriptProperties:()=>({getProperty:k=>({'website_response_manager_id':'master','website_response_tab_contact':'42','website_response_tab_partnerships':'43'})[k]})};
+ assert.equal(ctx.saveWebsiteSubmission_(partner),'accepted');
+ assert.equal(rows.length,4);assert.equal(partnerRows.length,2);
+ assert.equal(partnerRows[1][2],'CI organisation');assert.equal(partnerRows[1][7],'Corporate CSR');
+ assert.equal(partnerRows[1].at(-1),'Sent');assert.equal(sent.at(-1).to,account);
+ assert.equal(sent.at(-1).subject,'Pratibha Foundation — New Partnership Enquiries');
+ assert(!sent.at(-1).body.includes('CI organisation'));
+ assert.equal(ctx.saveWebsiteSubmission_(partner),'accepted');assert.equal(partnerRows.length,2);
+ console.log('PASS: partnership dropdown allow-list, required fields, independent tab routing and foundation notification');

@@ -245,12 +245,16 @@ from html.parser import HTMLParser
 import re
 schema=json.loads((R/'scripts/website-form-fields.json').read_text())
 class NativeForm(HTMLParser):
-    def __init__(self):super().__init__();self.form=None;self.names=set();self.button=None
+    def __init__(self):super().__init__();self.form=None;self.names=set();self.button=None;self.in_select=None;self.options={}
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=='form' and a.get('class')=='website-form':self.form=a
-        if tag in ('input','textarea') and 'name' in a:self.names.add(a['name'])
+        if tag in ('input','textarea','select') and 'name' in a:self.names.add(a['name'])
+        if tag=='select' and 'name' in a:self.in_select=a['name'];self.options[self.in_select]=[]
+        if tag=='option' and self.in_select and a.get('value'):self.options[self.in_select].append(a['value'])
         if tag=='button' and 'website-submit' in a.get('class',''):self.button=a
+    def handle_endtag(self,tag):
+        if tag=='select':self.in_select=None
 configured=str(settings.get('website_form_endpoint') or '').strip()
 configured=bool(re.fullmatch(r'https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec',configured))
 for slug,spec in schema.items():
@@ -264,7 +268,9 @@ for slug,spec in schema.items():
     assert 'legacy-form-link' not in html and f'https://pratibhafoundation.org/{slug}/' not in html
     assert 'Email the foundation' not in html
     assert html.count('class="btn solid website-submit"')==1,slug
-    assert ('Send enquiry' if slug=='contact' else 'Submit application') in html
+    assert spec.get('submit_label','Send enquiry' if slug=='contact' else 'Submit application') in html
+    for field,options in spec.get('choices',{}).items():
+        assert parser.options.get(field)==options,(slug,field)
     if slug=='contact':
         assert 'mailto:' in html, 'Keep direct email on Contact Us page'
 print('PASS: native website forms, correct fields, no old-site redirect, safe disabled state')

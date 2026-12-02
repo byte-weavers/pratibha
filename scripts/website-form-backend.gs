@@ -148,6 +148,72 @@ const WEBSITE_FORMS = {
         2000
       ]
     ]
+  },
+  "partnerships": {
+    "tab": "Partnership Enquiries",
+    "title": "Discuss a partnership",
+    "submit_label": "Submit partnership enquiry",
+    "choices": {
+      "partnership_type": [
+        "Corporate CSR",
+        "Programme sponsorship",
+        "Employee volunteering",
+        "Institutional collaboration",
+        "In-kind support",
+        "Other"
+      ]
+    },
+    "fields": [
+      [
+        "organisation",
+        "Organisation name",
+        "text",
+        true,
+        150
+      ],
+      [
+        "full_name",
+        "Contact person",
+        "text",
+        true,
+        120
+      ],
+      [
+        "designation",
+        "Designation (optional)",
+        "text",
+        false,
+        120
+      ],
+      [
+        "email",
+        "Email address",
+        "email",
+        true,
+        254
+      ],
+      [
+        "phone",
+        "Phone number",
+        "tel",
+        true,
+        20
+      ],
+      [
+        "partnership_type",
+        "Interested in partnering through",
+        "select",
+        true,
+        100
+      ],
+      [
+        "message",
+        "Tell us about your proposed partnership",
+        "textarea",
+        true,
+        2000
+      ]
+    ]
   }
 };
 const WEBSITE_ORIGINS = ['https://byte-weavers.github.io','https://pratibhafoundation.org','https://www.pratibhafoundation.org'];
@@ -252,6 +318,7 @@ function validateWebsiteSubmission_(event){
     if((required&&!v)||v.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v))throw new Error('invalid');
     if(v&&type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))throw new Error('invalid');
     if(v&&type==='tel'&&(!/^[+0-9 ()-]{7,20}$/.test(v)||v.replace(/\D/g,'').length<7))throw new Error('invalid');
+    if(v&&type==='select'&&!(spec.choices&&spec.choices[key]||[]).includes(v))throw new Error('invalid');
     if(v&&type==='date'){
       const d=new Date(v+'T00:00:00Z');
       if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==v)throw new Error('invalid');

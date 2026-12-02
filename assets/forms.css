@@ -5,9 +5,9 @@ body[data-theme] .website-form-entry h3{font-size:clamp(1.4rem,3vw,1.95rem);lett
 .website-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
 .website-field{display:grid;gap:7px;min-width:0}
 .website-field label,.website-days legend{font-size:.94rem;font-weight:650;color:var(--ink,#132c40)}
-.website-field input,.website-field textarea{width:100%;min-width:0;box-sizing:border-box;background:#fff;border:1px solid #aab9c3;border-radius:6px;padding:12px 13px;font:inherit;color:#132c40;min-height:48px}
+.website-field input,.website-field textarea,.website-field select{width:100%;min-width:0;box-sizing:border-box;background:#fff;border:1px solid #aab9c3;border-radius:6px;padding:12px 13px;font:inherit;color:#132c40;min-height:48px}
 .website-field textarea{resize:vertical;min-height:108px}
-.website-field input:focus,.website-field textarea:focus,.website-form input:focus-visible{outline:2px solid #a24a26;outline-offset:2px}
+.website-field input:focus,.website-field textarea:focus,.website-field select:focus,.website-form input:focus-visible{outline:2px solid #a24a26;outline-offset:2px}
 .website-form .form-wide{grid-column:1/-1}
 .website-days{border:1px solid #dce3e7;border-radius:8px;padding:12px 14px;min-width:0}
 .website-days legend{padding:0 5px}
@@ -23,3 +23,5 @@ body[data-theme] .website-form-entry h3{font-size:clamp(1.4rem,3vw,1.95rem);lett
 .website-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .website-form-entry iframe[hidden]{display:none!important}
 @media(max-width:720px){.website-fields{grid-template-columns:1fr;gap:16px}.website-day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.website-form .actions{gap:10px}.website-form-entry .btn{min-height:44px}}
+
+.website-field select{cursor:pointer}

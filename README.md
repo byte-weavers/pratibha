@@ -139,3 +139,6 @@ Owner approved removal of the secondary Email the foundation button from all thr
 
 ## Confirmed account and notification
 Owner confirmed foundation.pratibha@gmail.com. The native backend requires this effective account and verifies actual private workbook ownership and restricted sharing; minimal MailApp alerts to that account are sent after persisting new rows. The notification status column records delivery attempts. No applicant details in alert; failures preserve rows. Actual account authorization, delivery and submission checks remain pending. Use the updated website-form-backend.gs, not the historical Google Forms script.
+
+## Partnership enquiry
+Owner approved a fourth native form on /partnerships/ for CSR, programme sponsorship, employee volunteering, institutional collaboration, in-kind support and other enquiries. Same backend, fourth response tab Partnership Enquiries, same foundation recipient. No additional project or workbook. See docs/SESSION_HANDOFF.md and docs/native-forms-activation.md. Actual Google activation pending.

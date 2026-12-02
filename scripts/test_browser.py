@@ -79,12 +79,15 @@ try:
                     expect(page.locator('.footer-action').get_by_role('link',name='Become a volunteer')).to_have_count(1)
 
                     no_overflow(page,(theme,w,path))
-                    if path in ('volunteer','internship-program','contact'):
+                    if path in ('volunteer','internship-program','contact','partnerships'):
                         form=page.locator('main .website-form')
                         expect(form).to_have_count(1)
                         expect(form.get_by_label('Full name')).to_be_visible()
                         expect(form.get_by_role('button')).to_have_count(1)
-                        expect(form.locator('.website-submit')).to_have_text('Send enquiry' if path=='contact' else 'Submit application')
+                        expect(form.locator('.website-submit')).to_have_text({'contact':'Send enquiry','partnerships':'Submit partnership enquiry'}.get(path,'Submit application'))
+                        if path=='partnerships':
+                            expect(form.locator('select[name="partnership_type"]')).to_be_visible()
+                            expect(form.locator('select[name="partnership_type"] option')).to_have_count(7)
                         expect(form.locator('a[href^="mailto:"]')).to_have_count(0)
                         if path=='contact':
                             assert page.locator('main a[href^="mailto:"]').count()>0, 'Direct contact email must remain available'

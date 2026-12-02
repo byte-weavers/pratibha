@@ -5,7 +5,7 @@
 
 ## 1. Resume here — highest priority
 
-The approved website redesign, CMS, events system and three native website forms have been implemented in the new organization repository. The latest website deployment is GREEN. The remaining immediate task is to activate and test the **native website forms → one private Google Sheets workbook** integration from the foundation's own Google account.
+The approved website redesign, CMS, events system and four native website forms have been implemented in the new organization repository. The latest website deployment is GREEN. The remaining immediate task is to activate and test the **native website forms → one private Google Sheets workbook** integration from the foundation's own Google account.
 
 **Stop point:** the user agreed that forms must be integrated into the new website's own design, not redirect to the original WordPress website or to a Google Forms UI. The replacement backend is ready in `scripts/website-form-backend.gs`. The owner has not confirmed running it, creating the private workbook or deploying the endpoint. The CMS setting `website_form_endpoint` is absent/blank. Native form submit buttons remain disabled until activation. Owner approved one submission button per form; secondary Email the foundation buttons removed. Direct email/phone remain on Contact Us. The intended workflow is to save each response, notify the foundation and confirm receipt; the owner confirmed foundation.pratibha@gmail.com. Account lock and automatic minimal notification code are implemented; actual authorization and delivery remain pending.
 
@@ -79,6 +79,7 @@ One event entry in `content/events.json` controls the Events page, dedicated hom
 | /volunteer/ — volunteer | Volunteer Applications | Full name, optional address, phone, qualification, optional current organisation, available weekdays, skills/interests |
 | /internship-program/ — internship-program | Internship Applications | Full name, optional address, phone, qualification, university/institution, duration, preferred starting date |
 | /contact/ — contact | Contact Enquiries | Full name, email, optional phone, enquiry message |
+| /partnerships/ — partnerships | Partnership Enquiries | Organisation, contact person, optional designation, email, phone, required partnership category, proposal |
 
 All require consent. Each response row includes IST received timestamp, unique submission reference, fields and consent. One master workbook is titled **Pratibha Foundation — Response Manager**. The exact schema is `scripts/website-form-fields.json` and `WEBSITE_FORMS` in `scripts/website-form-backend.gs`; Node test verifies schema parity. No Google Form title or Google Form ID is used now.
 
@@ -86,10 +87,10 @@ All require consent. Each response row includes IST received timestamp, unique s
 
 - [ ] Use the owner-confirmed account `foundation.pratibha@gmail.com` (confirmed 2 December 2026). The reversed address is incorrect.
 - [ ] Open https://script.google.com/ under that account; use one new or unused Apps Script project. Paste the latest raw `website-form-backend.gs` into Code.gs. If the earlier project has data, do not replace it without reviewing existing records.
-- [ ] Run `setupWebsiteForms` in Apps Script editor; authorize Sheets, Drive ownership/sharing inspection, account identity and MailApp send access. Verify the three tabs in one private workbook, only authorized staff have access. Saved properties `website_response_manager_id` and `website_response_tab_<form_kind>` preserve stable workbook/tab IDs. Script refuses existing mismatched headers/native Forms tabs.
+- [ ] Run `setupWebsiteForms` in Apps Script editor; authorize Sheets, Drive ownership/sharing inspection, account identity and MailApp send access. Verify the four tabs in one private workbook, only authorized staff have access. Saved properties `website_response_manager_id` and `website_response_tab_<form_kind>` preserve stable workbook/tab IDs. Script refuses existing mismatched headers/native Forms tabs.
 - [ ] Deploy → New deployment → Web app; Execute as Me; access Anyone (including signed-out users if allowed by account). Copy only public URL ending /exec, not /dev. Do not share editor/private workbook links, secrets or applicant details in chat/CMS/GitHub.
 - [ ] Configure Pages CMS website settings field `website_form_endpoint` with exact public HTTPS `https://script.google.com/macros/s/.../exec`; save and verify Actions build/deploy.
-- [ ] Signed-out test all three website pages using dummy data. Confirm each new row lands only in intended tab, one row per reference, acknowledgement appears only after actual receipt, no redirect to old website or Google Forms. Test mobile, Safari, Chrome, offline/timeout/retry, invalid values, consent, optional fields, weekday selection, duplicate requests, malicious/formula-leading input.
+- [ ] Signed-out test all four website pages using dummy data. Confirm each new row lands only in intended tab, one row per reference, acknowledgement appears only after actual receipt, no redirect to old website or Google Forms. Test mobile, Safari, Chrome, offline/timeout/retry, invalid values, consent, optional fields, weekday selection, duplicate requests, malicious/formula-leading input.
 - [ ] If real Google iframe response fails, diagnose response origin/sandbox/privacy restrictions; do not report success from iframe load or opaque response alone. Keep form disabled until end-to-end is reliable. Remove dummy data.
 - [ ] Test the implemented owner-only email notification to foundation.pratibha@gmail.com; confirm Email notification column and inbox. Review quotas and spam control, privacy notice, retention and access. All tabs share workbook access permissions, not independent private staff groups.
 - [ ] For future free event, design an event-specific native form and approved field schema plus event-specific response tab; paid event provider separately verified. This feature is not yet implemented.
@@ -100,11 +101,15 @@ All require consent. Each response row includes IST received timestamp, unique s
 
 ### Single-action UX — owner approved 2 December 2026
 
-Volunteer and Internship each display only **Submit application**; Contact displays only **Send enquiry**. No secondary mailto button inside any of the three forms. Direct email and phone remain on the Contact Us page. Unconfigured and error messages point users to Contact Us without suggesting a second submission route. This is a presentation-only change; no new email delivery or backend activation is implied. Regression tests assert one submit action and no form-level mailto links.
+Volunteer and Internship each display only **Submit application**; Contact displays only **Send enquiry**; Partnerships displays only **Submit partnership enquiry**. No secondary mailto button inside any of the four forms. Direct email and phone remain on the Contact Us page. Unconfigured and error messages point users to Contact Us without suggesting a second submission route. This is a presentation-only change; no new email delivery or backend activation is implied. Regression tests assert one submit action and no form-level mailto links.
 
 ### Account ownership and notifications — confirmed 2 December 2026
 
 The fixed backend constant `FOUNDATION_EMAIL = 'foundation.pratibha@gmail.com'` is the single approved executing account and email recipient. Owner setup requires matching active/effective accounts; submission execution also checks effective account plus actual workbook owner and restricted Drive sharing. The workbook ID remains stored in private script properties. Never configure the endpoint from a personal account. MailApp sends only category, reference and private tab link after the row is saved. The Email notification column tracks Sent, Not sent — quota, Not sent — error, or Pending. Mail failures never discard accepted rows; deduplication prevents repeated alerts; no auto-retry trigger. Review pending/error rows and quota. If earlier native setup was run, rerun setup to add the new column only when the old schema matches exactly. Redeploy a new web app version after updating Code.gs. Real owner account execution, signed-out submission and inbox verification remain launch blockers.
+
+### Partnership enquiry — owner approved 2 December 2026
+
+Retain Partner with us as an institutional/CSR engagement route. The page now includes a dedicated native partnership form, not a redirect to Contact Us. Required dropdown choices: Corporate CSR, Programme sponsorship, Employee volunteering, Institutional collaboration, In-kind support, Other. Backend validates the exact choices, routes to Partnership Enquiries in the same workbook and sends a minimal alert to the confirmed foundation email. Rerun setupWebsiteForms to add the fourth tab to an existing workbook; use one project and redeploy latest version if required. No separate Google Form, no separate spreadsheet. The old supporter-section self-link is removed on the Partnerships page only. Owner account activation and actual submissions still pending.
 
 ## 6. Engineering and deployment workflow
 

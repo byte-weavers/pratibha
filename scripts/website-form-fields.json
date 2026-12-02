@@ -142,5 +142,71 @@
         2000
       ]
     ]
+  },
+  "partnerships": {
+    "tab": "Partnership Enquiries",
+    "title": "Discuss a partnership",
+    "submit_label": "Submit partnership enquiry",
+    "choices": {
+      "partnership_type": [
+        "Corporate CSR",
+        "Programme sponsorship",
+        "Employee volunteering",
+        "Institutional collaboration",
+        "In-kind support",
+        "Other"
+      ]
+    },
+    "fields": [
+      [
+        "organisation",
+        "Organisation name",
+        "text",
+        true,
+        150
+      ],
+      [
+        "full_name",
+        "Contact person",
+        "text",
+        true,
+        120
+      ],
+      [
+        "designation",
+        "Designation (optional)",
+        "text",
+        false,
+        120
+      ],
+      [
+        "email",
+        "Email address",
+        "email",
+        true,
+        254
+      ],
+      [
+        "phone",
+        "Phone number",
+        "tel",
+        true,
+        20
+      ],
+      [
+        "partnership_type",
+        "Interested in partnering through",
+        "select",
+        true,
+        100
+      ],
+      [
+        "message",
+        "Tell us about your proposed partnership",
+        "textarea",
+        true,
+        2000
+      ]
+    ]
   }
 }

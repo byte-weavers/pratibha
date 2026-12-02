@@ -100,17 +100,6 @@ document.querySelectorAll('.hybrid-hero').forEach(root=>{
  const target=document.querySelector('.impact-grid');const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();const start=performance.now(),duration=1000;function draw(now){const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,3);nodes.forEach(el=>{const n=Number(el.dataset.count);el.textContent=p===1?el.dataset.final:Math.round(n*ease).toLocaleString('en-US')+(el.dataset.suffix||'');});if(p<1)requestAnimationFrame(draw);}nodes.forEach(el=>el.dataset.final=el.textContent);requestAnimationFrame(draw);},{threshold:.15});observer.observe(target);})();
 
 
-/* The temporary link must never send a visitor back to the same page after cutover. */
-document.querySelectorAll('.legacy-form-link').forEach(a=>{
- const destination=new URL(a.href);
- if(destination.hostname.replace(/^www\./,'')===location.hostname.replace(/^www\./,'')){
-   a.hidden=true;
-   const p=a.closest('.form-entry')?.querySelector('p');
-   if(p)p.textContent='The online form is not configured yet. Please contact the foundation by email.';
- }
-});
-
-
 /* Event promotion and archive lifecycle. India-local calendar dates, refreshed
    at least once per minute and when the visitor returns to the tab. */
 (()=>{

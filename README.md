@@ -128,3 +128,6 @@ See `docs/forms-activation.md` for the owner activation checklist, private Googl
 
 ## Approved central response workbook
 Owner selected one private Google spreadsheet with separate native response tabs. The same Code.gs creates the three unpublished forms and links Volunteer Applications, Internship Applications and Contact Enquiries to Pratibha Foundation — Response Manager. Future free-event forms can be linked to their own tab in that workbook; no separate Apps Script projects. See docs/forms-activation.md. Google account authorization, access review, publication and signed-out tests remain pending. This supersedes the earlier no-spreadsheet decision.
+
+## Native website form decision
+The owner requested theme-matched forms with no redirect to the retiring WordPress host. Volunteer, internship and contact now use native website forms; the proposed Apps Script backend writes directly into the three private master spreadsheet tabs. The existing Google Forms creation script is retained but superseded for permanent forms. See `docs/native-forms-activation.md`. Public submissions stay disabled until an authorized /exec URL is configured and verified in signed-out browsers. No Google resources were created or migrated by ChatGPT.

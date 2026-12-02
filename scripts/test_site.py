@@ -240,19 +240,30 @@ for p in pages:
 print('PASS: global Donate now and volunteer footer actions on all 17 pages')
 
 
-# Every application route retains a working handoff during the migration.
-for slug,key,label in [('volunteer','volunteer_form','Apply to volunteer'),('internship-program','internship_form','Apply for an internship'),('contact','contact_form','Send an enquiry')]:
+# Native themed forms exist independently of the old host and remain disabled until configured.
+from html.parser import HTMLParser
+import re
+schema=json.loads((R/'scripts/website-form-fields.json').read_text())
+class NativeForm(HTMLParser):
+    def __init__(self):super().__init__();self.form=None;self.names=set();self.button=None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='form' and a.get('class')=='website-form':self.form=a
+        if tag in ('input','textarea') and 'name' in a:self.names.add(a['name'])
+        if tag=='button' and 'website-submit' in a.get('class',''):self.button=a
+configured=str(settings.get('website_form_endpoint') or '').strip()
+configured=bool(re.fullmatch(r'https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec',configured))
+for slug,spec in schema.items():
     html=(D/slug/'index.html').read_text()
-    assert html.count('class="form-entry"')==1,slug
-    configured=str(settings.get(key) or '').strip()
-    if configured.startswith('https://') and urlsplit(configured).hostname:
-        assert 'data-form-state="configured"' in html and escape(configured,quote=True) in html
-        assert 'legacy-form-link' not in html
-    else:
-        assert 'data-form-state="transition"' in html
-        assert f'href="https://pratibhafoundation.org/{slug}/">{label}</a>' in html
-    assert 'Email the foundation' in html and '<form ' not in html
-print('PASS: safe original / configured form handoff, no public-repository submission')
+    parser=NativeForm();parser.feed(html)
+    assert parser.form and parser.form['method']=='post' and parser.form['data-kind']==slug
+    assert {f[0] for f in spec['fields']}<=parser.names
+    assert {'form_kind','request_id','reply_origin','company_website','consent'}<=parser.names
+    assert parser.button and 'disabled' in parser.button
+    assert ('action' in parser.form)==configured
+    assert 'legacy-form-link' not in html and f'https://pratibhafoundation.org/{slug}/' not in html
+    assert 'Email the foundation' in html
+print('PASS: native website forms, correct fields, no old-site redirect, safe disabled state')
 
 # Events are the single source of all public promotions; draft data never reaches HTML.
 with tempfile.TemporaryDirectory() as folder:

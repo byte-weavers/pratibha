@@ -39,3 +39,5 @@ One Events CMS entry manages event details, upcoming homepage area and optional 
 Original public volunteer, internship and contact form fields reconfirmed on 2026-12-02. The original event registration linked to a historical Razorpay page, not a verified active form for a future event. The foundation-owned Apps Script creates three unpublished forms, plus an optional separate free-event template; actual provider activation and response/notification checks require the owner's Google/Razorpay account. No new responder URL has yet been configured. DNS remains unchanged.
 
 Owner approved one master response workbook with distinct native Google Forms response tabs. Script updated; creation, authorization, permissions and real submission tests remain pending in the foundation account. This supersedes the earlier spreadsheet deferral.
+
+The three permanent website forms have been changed to native theme-matched HTML and no longer redirect to the original website. A private direct-to-Sheets Apps Script backend is prepared; actual deployment, owner approval, privacy review and signed-out end-to-end submissions remain pending. No DNS changes.

@@ -80,16 +80,20 @@ try:
 
                     no_overflow(page,(theme,w,path))
                     if path in ('volunteer','internship-program','contact'):
-                        field={'volunteer':'volunteer_form','internship-program':'internship_form','contact':'contact_form'}[path]
-                        action={'volunteer':'Apply to volunteer','internship-program':'Apply for an internship','contact':'Send an enquiry'}[path]
-                        form=page.locator('.form-entry')
+                        form=page.locator('main .website-form')
                         expect(form).to_have_count(1)
-                        expect(form.get_by_role('link',name=action)).to_be_visible()
-                        configured=str(settings.get(field) or '').strip()
-                        target=configured if configured.startswith('https://') and urlsplit(configured).hostname else f'https://pratibhafoundation.org/{path}/'
-                        expect(form.get_by_role('link',name=action)).to_have_attribute('href',target)
+                        expect(form.get_by_label('Full name')).to_be_visible()
                         expect(form.get_by_role('link',name='Email the foundation')).to_be_visible()
-                        expect(page.locator('main form')).to_have_count(0)
+                        expect(form.locator('[name="consent"]')).to_be_visible()
+                        expect(page.locator('.legacy-form-link')).to_have_count(0)
+                        import re
+                        endpoint=str(settings.get('website_form_endpoint') or '').strip()
+                        configured=bool(re.fullmatch(r'https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec',endpoint))
+                        if configured:
+                            expect(form.locator('.website-submit')).to_be_enabled()
+                            expect(form).to_have_attribute('action',endpoint)
+                        else:
+                            expect(form.locator('.website-submit')).to_be_disabled()
                     if path in ('sky','swwa','coat'):
                         data=json.loads((ROOT/f'content/{path}.json').read_text())
                         selected=data.get('image') or []
@@ -303,6 +307,44 @@ try:
             no_overflow(page,'real CMS event presentation')
             ctx.close()
         print('PASS: actual CMS upcoming and past events visible with and without JavaScript')
+        # Native forms: simulate the approved cross-origin acknowledgement;
+        # no live Google service or real personal data is used in CI.
+        import tempfile, shutil, subprocess, sys
+        from urllib.parse import parse_qs
+        with tempfile.TemporaryDirectory() as folder:
+            fixture=Path(folder)
+            for name in ('content','assets','scripts'):
+                shutil.copytree(ROOT/name,fixture/name)
+            (fixture/'uploads').mkdir()
+            data=json.loads((fixture/'content/settings.json').read_text())
+            endpoint='https://script.google.com/macros/s/CI_fixture/exec'
+            data['website_form_endpoint']=endpoint
+            (fixture/'content/settings.json').write_text(json.dumps(data))
+            subprocess.run([sys.executable,str(fixture/'scripts/build.py')],check=True,capture_output=True)
+            ctx,page,errors=setup(browser,390,844,'reduce')
+            markup=(fixture/'dist/contact/index.html').read_text()
+            page.route(base+'contact/',lambda route:route.fulfill(status=200,content_type='text/html',body=markup))
+            received=[]
+            def acknowledge(route):
+                fields=parse_qs(route.request.post_data or '')
+                received.append(fields)
+                payload=json.dumps({'type':'pratibha-form-result','requestId':fields['request_id'][0],'status':'accepted'})
+                route.fulfill(status=200,content_type='text/html',body='<script>window.parent.postMessage('+payload+',"*")</script>')
+            page.route(endpoint,acknowledge)
+            page.goto(base+'contact/')
+            form=page.locator('.website-form')
+            form.locator('[name="full_name"]').fill('CI fixture')
+            form.locator('[name="email"]').fill('test@example.org')
+            form.locator('[name="message"]').fill('Automated test, not an actual enquiry')
+            form.locator('[name="consent"]').check()
+            form.locator('.website-submit').click()
+            expect(form.locator('.website-form-status')).to_have_text('Thank you! Your details have been received by Pratibha Foundation.')
+            assert len(received)==1 and received[0]['form_kind']==['contact']
+            expect(form.locator('[name="full_name"]')).to_have_value('')
+            assert page.url==base+'contact/'
+            assert not errors,errors
+            ctx.close()
+        print('PASS: native form submits in place, waits for verified acknowledgement and retains page')
         # Generated, isolated event fixtures: promotion, date cutoff, archive and dismissal.
         import tempfile, shutil, subprocess, sys
         from datetime import datetime, timezone

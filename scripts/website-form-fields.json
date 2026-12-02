@@ -1,0 +1,146 @@
+{
+  "volunteer": {
+    "tab": "Volunteer Applications",
+    "title": "Apply to volunteer",
+    "fields": [
+      [
+        "full_name",
+        "Full name",
+        "text",
+        true,
+        120
+      ],
+      [
+        "address",
+        "Address (optional)",
+        "textarea",
+        false,
+        500
+      ],
+      [
+        "phone",
+        "Phone number",
+        "tel",
+        true,
+        20
+      ],
+      [
+        "qualification",
+        "Qualification",
+        "text",
+        true,
+        150
+      ],
+      [
+        "organisation",
+        "Current organisation (if applicable)",
+        "text",
+        false,
+        150
+      ],
+      [
+        "days",
+        "Available days",
+        "days",
+        true,
+        100
+      ],
+      [
+        "skills",
+        "Skills and interests",
+        "textarea",
+        true,
+        1500
+      ]
+    ]
+  },
+  "internship-program": {
+    "tab": "Internship Applications",
+    "title": "Apply for an internship",
+    "fields": [
+      [
+        "full_name",
+        "Full name",
+        "text",
+        true,
+        120
+      ],
+      [
+        "address",
+        "Address (optional)",
+        "textarea",
+        false,
+        500
+      ],
+      [
+        "phone",
+        "Phone number",
+        "tel",
+        true,
+        20
+      ],
+      [
+        "qualification",
+        "Qualification",
+        "text",
+        true,
+        150
+      ],
+      [
+        "university",
+        "University / institution",
+        "text",
+        true,
+        150
+      ],
+      [
+        "duration",
+        "Duration of internship",
+        "text",
+        true,
+        100
+      ],
+      [
+        "start_date",
+        "Preferred starting date",
+        "date",
+        true,
+        10
+      ]
+    ]
+  },
+  "contact": {
+    "tab": "Contact Enquiries",
+    "title": "Send an enquiry",
+    "fields": [
+      [
+        "full_name",
+        "Full name",
+        "text",
+        true,
+        120
+      ],
+      [
+        "email",
+        "Email address",
+        "email",
+        true,
+        254
+      ],
+      [
+        "phone",
+        "Phone number (optional)",
+        "tel",
+        false,
+        20
+      ],
+      [
+        "message",
+        "Your enquiry",
+        "textarea",
+        true,
+        2000
+      ]
+    ]
+  }
+}

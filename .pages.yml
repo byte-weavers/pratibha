@@ -75,22 +75,28 @@
           "type": "string"
         },
         {
-          "name": "volunteer_form",
-          "label": "Volunteer application — public form URL",
+          "name": "website_form_endpoint",
+          "label": "Website forms — public Apps Script /exec URL",
           "type": "string",
-          "description": "Paste the HTTPS responder link, not the edit link or a private response spreadsheet. If blank, the preview links to the original live form; configure before domain cutover."
+          "description": "One approved Apps Script web app URL for all three native website forms. Leave blank until the owner has tested the backend; submit buttons remain disabled."
+        },
+        {
+          "name": "volunteer_form",
+          "label": "Archived — Volunteer application — public form URL",
+          "type": "string",
+          "description": "Retained only for migration records. Native website forms do not redirect to this URL."
         },
         {
           "name": "internship_form",
-          "label": "Internship application — public form URL",
+          "label": "Archived — Internship application — public form URL",
           "type": "string",
-          "description": "Paste the HTTPS responder link, not the edit link or a private response spreadsheet. If blank, the preview links to the original live form; configure before domain cutover."
+          "description": "Retained only for migration records. Native website forms do not redirect to this URL."
         },
         {
           "name": "contact_form",
-          "label": "Contact enquiry — public form URL",
+          "label": "Archived — Contact enquiry — public form URL",
           "type": "string",
-          "description": "Paste the HTTPS responder link, not the edit link or a private response spreadsheet. If blank, the preview links to the original live form; configure before domain cutover."
+          "description": "Retained only for migration records. Native website forms do not redirect to this URL."
         },
         {
           "name": "privacy_url",

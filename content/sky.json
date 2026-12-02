@@ -1,0 +1,75 @@
+{
+  "title": "School for Kids by Youth",
+  "code": "SKY",
+  "category": "Education",
+  "summary": "Making quality education accessible through engaging learning, stronger schools and empowered teachers.",
+  "image": [
+    "/uploads/original/5e8eef0945f9-SKY.webp"
+  ],
+  "image_alt": "SKY programme",
+  "overview": "SKY works with government primary schools in rural and underserved urban communities. The programme combines academic support with improvements to learning environments, serving children aged 3–18.",
+  "sections": [
+    {
+      "heading": "Our mission",
+      "body": "To keep children in education and help them build a strong foundation for learning.",
+      "layout": "list",
+      "items": [
+        {
+          "heading": "Reduce school dropout",
+          "body": "Make lessons interactive, enjoyable and relevant."
+        },
+        {
+          "heading": "Strengthen foundational learning",
+          "body": "Provide remedial support and enrichment classes."
+        },
+        {
+          "heading": "Support inclusive education",
+          "body": "Equip teachers with progressive methods and knowledge of child rights."
+        }
+      ]
+    },
+    {
+      "heading": "Our learning models",
+      "body": "Four complementary models support students and teachers.",
+      "layout": "activities",
+      "items": [
+        {
+          "heading": "LEAF · Learning-based Education Activities with Fun",
+          "body": "Interactive, play-based activities help children enjoy learning, participate actively and build a positive connection with school. The aim is to improve retention and academic performance."
+        },
+        {
+          "heading": "STEM · Science, Technology, Engineering and Mathematics",
+          "body": "Hands-on science, technology, engineering and mathematics connect classroom concepts with practical applications and encourage curiosity, innovation and problem-solving."
+        },
+        {
+          "heading": "CTC · Computer Training and Counseling",
+          "body": "Computer training builds digital literacy, while counselling provides emotional and academic support inside and outside the classroom."
+        },
+        {
+          "heading": "TAPE · Training and Adaptation of Progressive Education",
+          "body": "Teachers develop progressive teaching methods, classroom management skills and knowledge of child rights to create inclusive, student-centred learning environments."
+        }
+      ]
+    },
+    {
+      "heading": "Teacher training programmes",
+      "body": "Sustainable educational improvement depends on skilled, supportive teachers.",
+      "layout": "list",
+      "items": [
+        {
+          "heading": "Teaching practices",
+          "body": "Introduce modern educational techniques and interactive classroom methods."
+        },
+        {
+          "heading": "Child rights and inclusion",
+          "body": "Promote equal learning opportunities and positive classroom environments."
+        }
+      ]
+    },
+    {
+      "heading": "Why SKY matters",
+      "body": "By supporting both learners and educators, SKY seeks to reduce barriers to education and strengthen schools for the long term.",
+      "layout": "text"
+    }
+  ]
+}

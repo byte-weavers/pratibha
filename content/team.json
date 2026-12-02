@@ -1,0 +1,41 @@
+{
+  "title": "Meet our team",
+  "intro": "Meet the people working towards a future in which children are protected, respected and able to thrive.",
+  "members": [
+    {
+      "name": "Sachin",
+      "role": "Founder",
+      "image": ""
+    },
+    {
+      "name": "Nija",
+      "role": "Project Manager",
+      "image": ""
+    },
+    {
+      "name": "Shilpa",
+      "role": "Legal Consultant",
+      "image": ""
+    },
+    {
+      "name": "Aditi",
+      "role": "Project Coordinator",
+      "image": ""
+    },
+    {
+      "name": "Neha",
+      "role": "Graphic Media Coordinator",
+      "image": ""
+    },
+    {
+      "name": "Yatin",
+      "role": "HR Consultant",
+      "image": ""
+    },
+    {
+      "name": "Dhruv",
+      "role": "Communication Consultant",
+      "image": ""
+    }
+  ]
+}

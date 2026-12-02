@@ -1,0 +1,1143 @@
+{
+  "media": [
+    {
+      "input": "uploads",
+      "output": "/uploads",
+      "name": "images",
+      "label": "Website images",
+      "categories": [
+        "image"
+      ],
+      "rename": "safe"
+    }
+  ],
+  "content": [
+    {
+      "name": "settings",
+      "label": "Website settings",
+      "type": "file",
+      "path": "content/settings.json",
+      "fields": [
+        {
+          "name": "theme",
+          "label": "Published website theme",
+          "type": "select",
+          "options": {
+            "values": [
+              {
+                "value": "roots",
+                "label": "Community Roots"
+              },
+              {
+                "value": "hope",
+                "label": "Bright Futures"
+              },
+              {
+                "value": "editorial",
+                "label": "Editorial"
+              }
+            ]
+          }
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "string"
+        },
+        {
+          "name": "phone",
+          "label": "Phone",
+          "type": "string"
+        },
+        {
+          "name": "address",
+          "label": "Address",
+          "type": "string"
+        },
+        {
+          "name": "hours",
+          "label": "Hours",
+          "type": "string"
+        },
+        {
+          "name": "logo",
+          "label": "Logo",
+          "type": "image"
+        },
+        {
+          "name": "donation_url",
+          "label": "Donation url",
+          "type": "string"
+        },
+        {
+          "name": "volunteer_form",
+          "label": "Volunteer application — public form URL",
+          "type": "string",
+          "description": "Paste the HTTPS responder link, not the edit link or a private response spreadsheet. If blank, the preview links to the original live form; configure before domain cutover."
+        },
+        {
+          "name": "internship_form",
+          "label": "Internship application — public form URL",
+          "type": "string",
+          "description": "Paste the HTTPS responder link, not the edit link or a private response spreadsheet. If blank, the preview links to the original live form; configure before domain cutover."
+        },
+        {
+          "name": "contact_form",
+          "label": "Contact enquiry — public form URL",
+          "type": "string",
+          "description": "Paste the HTTPS responder link, not the edit link or a private response spreadsheet. If blank, the preview links to the original live form; configure before domain cutover."
+        },
+        {
+          "name": "privacy_url",
+          "label": "Privacy url",
+          "type": "string"
+        },
+        {
+          "name": "terms_url",
+          "label": "Terms url",
+          "type": "string"
+        },
+        {
+          "name": "refund_url",
+          "label": "Refund url",
+          "type": "string"
+        },
+        {
+          "name": "social_links",
+          "label": "Social links",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "label",
+              "label": "Label",
+              "type": "string"
+            },
+            {
+              "name": "url",
+              "label": "Url",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "supporters",
+          "label": "Supporters",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "name",
+              "label": "Name",
+              "type": "string"
+            },
+            {
+              "name": "image",
+              "label": "Image",
+              "type": "image"
+            }
+          ]
+        },
+        {
+          "name": "impact",
+          "label": "Impact",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "value",
+              "label": "Value",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "label": "Label",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "home",
+      "label": "Homepage & programme slider",
+      "type": "file",
+      "path": "content/home.json",
+      "fields": [
+        {
+          "name": "eyebrow",
+          "label": "Eyebrow",
+          "type": "string"
+        },
+        {
+          "name": "headline",
+          "label": "Headline",
+          "type": "string"
+        },
+        {
+          "name": "highlight",
+          "label": "Highlight",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "hero_image",
+          "label": "Archived — First slideshow image",
+          "type": "image",
+          "description": "Retained from the original image-only slideshow. Edit Programme slides below for the current homepage carousel."
+        },
+        {
+          "name": "hero_alt",
+          "label": "Archived — Hero alt",
+          "type": "string",
+          "description": "Retained from the original image-only slideshow. Edit Programme slides below for the current homepage carousel."
+        },
+        {
+          "name": "hero_caption",
+          "label": "Archived — First image caption",
+          "type": "string",
+          "description": "Retained from the original image-only slideshow. Edit Programme slides below for the current homepage carousel."
+        },
+        {
+          "name": "slider_seconds",
+          "label": "Desktop rotation interval (seconds)",
+          "type": "number",
+          "options": {
+            "min": 10,
+            "max": 20
+          }
+        },
+        {
+          "name": "hero_slides",
+          "label": "Archived — Additional images (drag to reorder)",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "image",
+              "label": "Image",
+              "type": "image"
+            },
+            {
+              "name": "alt",
+              "label": "Accessible image description",
+              "type": "string"
+            },
+            {
+              "name": "caption",
+              "label": "Caption",
+              "type": "string"
+            }
+          ],
+          "description": "Retained from the original image-only slideshow. Edit Programme slides below for the current homepage carousel."
+        },
+        {
+          "name": "programme_slides",
+          "label": "Three permanent programme slides",
+          "type": "object",
+          "list": true,
+          "description": "One entry per programme. Drag to prioritise. Missing programme entries fall back to the programme content.",
+          "fields": [
+            {
+              "name": "programme",
+              "label": "Programme",
+              "type": "select",
+              "required": true,
+              "options": {
+                "values": [
+                  {
+                    "label": "SKY · Education",
+                    "value": "sky"
+                  },
+                  {
+                    "label": "SWWA · Women’s empowerment",
+                    "value": "swwa"
+                  },
+                  {
+                    "label": "COAT · Community development",
+                    "value": "coat"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "heading",
+              "label": "Slide headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "description",
+              "label": "Supporting message",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "image",
+              "label": "Photograph — add or replace",
+              "type": "image",
+              "options": {
+                "multiple": true,
+                "unique": true,
+                "media": "images",
+                "path": "uploads"
+              },
+              "description": "The first selected image is displayed. Add a replacement before removing the old selection."
+            },
+            {
+              "name": "alt",
+              "label": "Accessible photograph description",
+              "type": "string"
+            },
+            {
+              "name": "caption",
+              "label": "Photograph caption",
+              "type": "string"
+            },
+            {
+              "name": "button_label",
+              "label": "Programme button label",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "mission_title",
+          "label": "Mission title",
+          "type": "string"
+        },
+        {
+          "name": "mission_text",
+          "label": "Mission text",
+          "type": "text"
+        },
+        {
+          "name": "mission_image",
+          "label": "Mission image",
+          "type": "image"
+        },
+        {
+          "name": "mission_alt",
+          "label": "Mission alt",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "sky",
+      "label": "SKY programme",
+      "type": "file",
+      "path": "content/sky.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "code",
+          "label": "Code",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "string"
+        },
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "text"
+        },
+        {
+          "name": "image",
+          "label": "Programme photographs — add or replace",
+          "type": "image",
+          "description": "Add or upload a new photograph here without clearing the existing one first. Only the first selected photo is displayed on the website. Remove the old selection or move your preferred photo to the first position, then save. Removing a selection does not delete its file.",
+          "options": {
+            "media": "images",
+            "path": "uploads",
+            "multiple": true,
+            "rename": "safe",
+            "extensions": [
+              "jpg",
+              "jpeg",
+              "png",
+              "webp",
+              "gif",
+              "avif"
+            ],
+            "unique": true
+          }
+        },
+        {
+          "name": "image_alt",
+          "label": "Published photograph description",
+          "type": "string",
+          "description": "Describe the first photograph selected above for visitors using screen readers."
+        },
+        {
+          "name": "overview",
+          "label": "Programme overview",
+          "type": "text"
+        },
+        {
+          "name": "sections",
+          "label": "Main sections (e.g. Our activity areas)",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Section heading",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "body",
+              "label": "Section introduction",
+              "type": "text"
+            },
+            {
+              "name": "layout",
+              "label": "Presentation",
+              "type": "select",
+              "options": {
+                "values": [
+                  {
+                    "label": "Objective list",
+                    "value": "list"
+                  },
+                  {
+                    "label": "Numbered steps",
+                    "value": "steps"
+                  },
+                  {
+                    "label": "Numbered activity or learning-model list",
+                    "value": "activities"
+                  },
+                  {
+                    "label": "Text",
+                    "value": "text"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "items",
+              "label": "Subtopics within this section",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Item heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "body",
+                  "label": "Item description",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "swwa",
+      "label": "SWWA programme",
+      "type": "file",
+      "path": "content/swwa.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "code",
+          "label": "Code",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "string"
+        },
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "text"
+        },
+        {
+          "name": "image",
+          "label": "Programme photographs — add or replace",
+          "type": "image",
+          "description": "Add or upload a new photograph here without clearing the existing one first. Only the first selected photo is displayed on the website. Remove the old selection or move your preferred photo to the first position, then save. Removing a selection does not delete its file.",
+          "options": {
+            "media": "images",
+            "path": "uploads",
+            "multiple": true,
+            "rename": "safe",
+            "extensions": [
+              "jpg",
+              "jpeg",
+              "png",
+              "webp",
+              "gif",
+              "avif"
+            ],
+            "unique": true
+          }
+        },
+        {
+          "name": "image_alt",
+          "label": "Published photograph description",
+          "type": "string",
+          "description": "Describe the first photograph selected above for visitors using screen readers."
+        },
+        {
+          "name": "overview",
+          "label": "Programme overview",
+          "type": "text"
+        },
+        {
+          "name": "sections",
+          "label": "Main sections (e.g. Our activity areas)",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Section heading",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "body",
+              "label": "Section introduction",
+              "type": "text"
+            },
+            {
+              "name": "layout",
+              "label": "Presentation",
+              "type": "select",
+              "options": {
+                "values": [
+                  {
+                    "label": "Objective list",
+                    "value": "list"
+                  },
+                  {
+                    "label": "Numbered steps",
+                    "value": "steps"
+                  },
+                  {
+                    "label": "Numbered activity or learning-model list",
+                    "value": "activities"
+                  },
+                  {
+                    "label": "Text",
+                    "value": "text"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "items",
+              "label": "Subtopics within this section",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Item heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "body",
+                  "label": "Item description",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "coat",
+      "label": "COAT programme",
+      "type": "file",
+      "path": "content/coat.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "code",
+          "label": "Code",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "string"
+        },
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "text"
+        },
+        {
+          "name": "image",
+          "label": "Programme photographs — add or replace",
+          "type": "image",
+          "description": "Add or upload a new photograph here without clearing the existing one first. Only the first selected photo is displayed on the website. Remove the old selection or move your preferred photo to the first position, then save. Removing a selection does not delete its file.",
+          "options": {
+            "media": "images",
+            "path": "uploads",
+            "multiple": true,
+            "rename": "safe",
+            "extensions": [
+              "jpg",
+              "jpeg",
+              "png",
+              "webp",
+              "gif",
+              "avif"
+            ],
+            "unique": true
+          }
+        },
+        {
+          "name": "image_alt",
+          "label": "Published photograph description",
+          "type": "string",
+          "description": "Describe the first photograph selected above for visitors using screen readers."
+        },
+        {
+          "name": "overview",
+          "label": "Programme overview",
+          "type": "text"
+        },
+        {
+          "name": "sections",
+          "label": "Main sections (e.g. Our activity areas)",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Section heading",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "body",
+              "label": "Section introduction",
+              "type": "text"
+            },
+            {
+              "name": "layout",
+              "label": "Presentation",
+              "type": "select",
+              "options": {
+                "values": [
+                  {
+                    "label": "Objective list",
+                    "value": "list"
+                  },
+                  {
+                    "label": "Numbered steps",
+                    "value": "steps"
+                  },
+                  {
+                    "label": "Numbered activity or learning-model list",
+                    "value": "activities"
+                  },
+                  {
+                    "label": "Text",
+                    "value": "text"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "items",
+              "label": "Subtopics within this section",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Item heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "body",
+                  "label": "Item description",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "about",
+      "label": "About",
+      "type": "file",
+      "path": "content/about.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "label": "Body",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "volunteer",
+      "label": "Volunteer",
+      "type": "file",
+      "path": "content/volunteer.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "label": "Body",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "internship-program",
+      "label": "Internship Program",
+      "type": "file",
+      "path": "content/internship-program.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "label": "Body",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "label": "Team members & photos",
+      "type": "file",
+      "path": "content/team.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "members",
+          "label": "Team members (add or reorder)",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "name",
+              "label": "Name",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "role",
+              "label": "Role",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "image",
+              "label": "Profile photograph (optional)",
+              "type": "image",
+              "required": false,
+              "description": "Upload an approved photo or select one from the media library. Leave blank to display only the name and role.",
+              "options": {
+                "extensions": [
+                  "jpg",
+                  "jpeg",
+                  "png",
+                  "webp"
+                ],
+                "rename": "safe"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gallery",
+      "label": "Gallery",
+      "type": "file",
+      "path": "content/gallery.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "albums",
+          "label": "Albums (add or edit an album)",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Album title",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "images",
+              "label": "Album photographs — select or upload multiple",
+              "type": "image",
+              "options": {
+                "multiple": true,
+                "unique": true,
+                "rename": "safe",
+                "extensions": [
+                  "jpg",
+                  "jpeg",
+                  "png",
+                  "webp",
+                  "gif",
+                  "avif"
+                ]
+              }
+            },
+            {
+              "name": "alt_prefix",
+              "label": "Default photo description (optional)",
+              "type": "string",
+              "description": "If blank, the album title is used for accessible photo descriptions."
+            },
+            {
+              "name": "descriptions",
+              "label": "Individual photo descriptions (optional)",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "image",
+                  "label": "Select the photo",
+                  "type": "image",
+                  "required": true
+                },
+                {
+                  "name": "alt",
+                  "label": "Description",
+                  "type": "string",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "label": "Events & promotions",
+      "type": "file",
+      "path": "content/events.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "events",
+          "label": "Events",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "event_id",
+              "label": "Stable event identifier (optional, e.g. art-festival-2027)",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "label": "Event name",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "date",
+              "label": "Event date (YYYY-MM-DD)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "time",
+              "label": "Event time (IST)",
+              "type": "string"
+            },
+            {
+              "name": "location",
+              "label": "Venue",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "label": "Event details",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "image",
+              "label": "Event poster — add or replace",
+              "type": "image",
+              "options": {
+                "multiple": true,
+                "unique": true,
+                "media": "images",
+                "path": "uploads"
+              },
+              "description": "First selected photograph or poster is displayed."
+            },
+            {
+              "name": "image_alt",
+              "label": "Accessible poster description",
+              "type": "string"
+            },
+            {
+              "name": "registration_url",
+              "label": "Registration link (HTTPS)",
+              "type": "string"
+            },
+            {
+              "name": "registration_deadline",
+              "label": "Last registration day (YYYY-MM-DD, IST)",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "label": "Publication status",
+              "type": "select",
+              "required": true,
+              "options": {
+                "values": [
+                  {
+                    "value": "Draft",
+                    "label": "Draft — not displayed"
+                  },
+                  {
+                    "value": "Published",
+                    "label": "Published — automatic lifecycle"
+                  },
+                  {
+                    "value": "Registration closed",
+                    "label": "Published — registration closed"
+                  },
+                  {
+                    "value": "Past event",
+                    "label": "Past event / archive"
+                  },
+                  {
+                    "value": "Cancelled",
+                    "label": "Cancelled — hidden"
+                  }
+                ]
+              },
+              "description": "Choose Published to display an event. Draft and Cancelled entries are omitted from the generated website."
+            },
+            {
+              "name": "feature_home",
+              "label": "Feature in dedicated homepage section",
+              "type": "boolean",
+              "description": "Enabled unless explicitly switched off; published upcoming events appear during the promotion window."
+            },
+            {
+              "name": "feature_slider",
+              "label": "Feature in fourth slider slide",
+              "type": "boolean",
+              "description": "At most one active event, earliest event first."
+            },
+            {
+              "name": "announcement_bar",
+              "label": "Show announcement bar",
+              "type": "boolean",
+              "description": "Optional, dismissible, one visible announcement at a time."
+            },
+            {
+              "name": "popup",
+              "label": "Show promotional pop-up",
+              "type": "boolean",
+              "description": "Disabled unless enabled. Homepage only, at most once per event per browser session."
+            },
+            {
+              "name": "promotion_start",
+              "label": "Promotion starts (YYYY-MM-DD, IST)",
+              "type": "string"
+            },
+            {
+              "name": "promotion_end",
+              "label": "Promotion ends (YYYY-MM-DD, IST)",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stories",
+      "label": "Stories",
+      "type": "file",
+      "path": "content/stories.json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "stories",
+          "label": "Stories",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Title",
+              "type": "string"
+            },
+            {
+              "name": "summary",
+              "label": "Summary",
+              "type": "text"
+            },
+            {
+              "name": "programme",
+              "label": "Programme",
+              "type": "string"
+            },
+            {
+              "name": "link",
+              "label": "Link",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

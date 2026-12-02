@@ -1,0 +1,88 @@
+{
+  "title": "Community Outreach Awareness and Training",
+  "code": "COAT",
+  "category": "Community",
+  "summary": "Building inclusive, resilient communities that can address local challenges and protect the rights of every child.",
+  "image": [
+    "/uploads/original/87793065866b-Coat.webp"
+  ],
+  "image_alt": "COAT programme",
+  "sections": [
+    {
+      "heading": "Our mission",
+      "body": "To strengthen community ownership and ensure that children’s well-being remains central to development.",
+      "layout": "list",
+      "items": [
+        {
+          "heading": "Local ownership",
+          "body": "Enable residents to address their own priorities."
+        },
+        {
+          "heading": "Child rights",
+          "body": "Build understanding of rights and community-led solutions."
+        },
+        {
+          "heading": "Equal opportunities",
+          "body": "Promote sustainable, self-reliant communities where everyone can participate."
+        }
+      ]
+    },
+    {
+      "heading": "Our approach",
+      "body": "Each community follows a tailored process with measurable goals.",
+      "layout": "steps",
+      "items": [
+        {
+          "heading": "Map community needs",
+          "body": "Identify local priorities and gaps through assessment."
+        },
+        {
+          "heading": "Design a tailored action plan",
+          "body": "Set objectives for immediate needs and long-term development."
+        },
+        {
+          "heading": "Build community capacity",
+          "body": "Support residents to act, advocate for children and participate in local governance."
+        }
+      ]
+    },
+    {
+      "heading": "Our activity areas",
+      "body": "We work across six areas to strengthen communities and protect children’s well-being.",
+      "layout": "activities",
+      "items": [
+        {
+          "heading": "Community participation in governance",
+          "body": "Encourage residents to take part in local governance and influence decisions affecting their lives, particularly children’s welfare."
+        },
+        {
+          "heading": "Children’s rights and responsibilities",
+          "body": "Help children and families understand their rights and responsibilities, encouraging mutual respect and a safe environment."
+        },
+        {
+          "heading": "Health and wellness",
+          "body": "Promote healthy habits, balanced nutrition and access to healthcare for children and adults."
+        },
+        {
+          "heading": "Public safety and hygiene",
+          "body": "Encourage sanitation and safer living conditions through public awareness campaigns on hygiene and safety."
+        },
+        {
+          "heading": "Equality and inclusivity",
+          "body": "Address discrimination and exclusion, promoting equal opportunities regardless of gender, caste or economic background."
+        },
+        {
+          "heading": "Disaster management and first aid training",
+          "body": "Build practical first-aid skills and develop emergency preparedness plans to reduce risks during disasters."
+        }
+      ]
+    },
+    {
+      "heading": "Why community outreach?",
+      "body": "When residents shape solutions themselves, communities are better equipped to protect vulnerable people and address future needs independently.",
+      "layout": "text",
+      "items": []
+    }
+  ],
+  "overview": "COAT puts community participation at the centre of local development. By identifying needs and working towards shared goals, residents build the skills to improve their communities and respond to future challenges."
+}

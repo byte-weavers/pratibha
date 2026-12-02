@@ -1,0 +1,24 @@
+{
+  "title": "Stories from the ground",
+  "intro": "A glimpse of the work described by the foundation.",
+  "stories": [
+    {
+      "title": "A chance to continue learning",
+      "summary": "The original website describes a student who can continue secondary education with assistance from the principal of Dena primary school.",
+      "programme": "SKY",
+      "link": "sky"
+    },
+    {
+      "title": "Skills that support families",
+      "summary": "A mother’s small tailoring business helped her send her second child to school.",
+      "programme": "SWWA",
+      "link": "swwa"
+    },
+    {
+      "title": "Community spaces for children",
+      "summary": "Residents of Dena village appealed to the Sarpanch to turn an old community centre into a recreation space.",
+      "programme": "COAT",
+      "link": "coat"
+    }
+  ]
+}

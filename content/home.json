@@ -1,0 +1,81 @@
+{
+  "eyebrow": "Grassroots action · Gujarat, India",
+  "headline": "A fairer future",
+  "highlight": "starts here.",
+  "intro": "Every child deserves to learn. Every woman deserves dignity. Every community deserves the opportunity to thrive. Together, we work to make that possible.",
+  "hero_image": "/uploads/original/20c580d229f2-Home-1-1.webp",
+  "hero_alt": "Photo collage of education, health and community activities by Pratibha Foundation",
+  "mission_title": "Local roots. Lasting change.",
+  "mission_text": "We work to protect children’s rights and build an equitable, inclusive and resilient society through education, health, nutrition and child protection. Every child should have the support needed to thrive, whatever their background.",
+  "mission_image": "/uploads/original/660269e7b478-Pratibha-home2.webp",
+  "mission_alt": "Illustration of Gujarat highlighting the foundation’s regional focus",
+  "hero_caption": "Pratibha Foundation in action",
+  "slider_seconds": 12,
+  "hero_slides": [
+    {
+      "image": "/uploads/original/5e8eef0945f9-SKY.webp",
+      "alt": "The foundation’s School for Kids by Youth learning centre",
+      "caption": "SKY · Education"
+    },
+    {
+      "image": "/uploads/original/16e452be46e4-SWWA.webp",
+      "alt": "Women taking part in a group learning activity",
+      "caption": "SWWA · Women’s empowerment"
+    },
+    {
+      "image": "/uploads/original/87793065866b-Coat.webp",
+      "alt": "A community dental health camp",
+      "caption": "COAT · Community outreach"
+    },
+    {
+      "image": "/uploads/slider-test-education.svg",
+      "alt": "Test illustration of an open book",
+      "caption": "Test slide 1 · Education"
+    },
+    {
+      "image": "/uploads/slider-test-empowerment.svg",
+      "alt": "Test illustration of a growing plant",
+      "caption": "Test slide 2 · Empowerment"
+    },
+    {
+      "image": "/uploads/slider-test-community.svg",
+      "alt": "Test illustration of three people",
+      "caption": "Test slide 3 · Community"
+    }
+  ],
+  "programme_slides": [
+    {
+      "programme": "sky",
+      "heading": "Every child deserves a quality education.",
+      "description": "Help children discover their potential through meaningful learning and equal opportunities.",
+      "image": [
+        "/uploads/original/5e8eef0945f9-SKY.webp"
+      ],
+      "alt": "The foundation’s School for Kids by Youth learning centre",
+      "caption": "SKY · Education",
+      "button_label": "Explore SKY"
+    },
+    {
+      "programme": "swwa",
+      "heading": "Empowered women. Stronger communities.",
+      "description": "Create opportunities for women to develop skills, become independent and live with dignity.",
+      "image": [
+        "/uploads/original/16e452be46e4-SWWA.webp"
+      ],
+      "alt": "Women taking part in a group learning activity",
+      "caption": "SWWA · Women’s empowerment",
+      "button_label": "Explore SWWA"
+    },
+    {
+      "programme": "coat",
+      "heading": "Lasting change begins within communities.",
+      "description": "Together, we can build safer, healthier and more inclusive communities for every child.",
+      "image": [
+        "/uploads/original/87793065866b-Coat.webp"
+      ],
+      "alt": "A community dental health camp",
+      "caption": "COAT · Community outreach",
+      "button_label": "Explore COAT"
+    }
+  ]
+}

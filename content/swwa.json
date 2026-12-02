@@ -1,0 +1,76 @@
+{
+  "title": "Self Welfare Women Association",
+  "code": "SWWA",
+  "category": "Empowerment",
+  "summary": "Strengthening women’s capabilities and family well-being through self-help groups, practical skills and health awareness.",
+  "image": [
+    "/uploads/original/16e452be46e4-SWWA.webp"
+  ],
+  "image_alt": "SWWA programme",
+  "sections": [
+    {
+      "heading": "Our mission",
+      "body": "Enable mothers to participate in collective action and strengthen their families’ well-being.",
+      "layout": "list",
+      "items": [
+        {
+          "heading": "Build support networks",
+          "body": "Create self-help groups where mothers can learn and collaborate."
+        },
+        {
+          "heading": "Develop practical capabilities",
+          "body": "Provide skills training and educational sessions."
+        },
+        {
+          "heading": "Improve health awareness",
+          "body": "Work with local health workers on nutrition, pregnancy care and child welfare."
+        }
+      ]
+    },
+    {
+      "heading": "Our model",
+      "body": "A structured model helps women move from individual needs to collective action.",
+      "layout": "steps",
+      "items": [
+        {
+          "heading": "Identify women",
+          "body": "Reach mothers who would benefit from support and training."
+        },
+        {
+          "heading": "Form self-help groups",
+          "body": "Bring participants together to share knowledge and work collaboratively."
+        },
+        {
+          "heading": "Deliver core activities",
+          "body": "Combine practical training, health partnerships and awareness sessions."
+        }
+      ]
+    },
+    {
+      "heading": "Three core activities",
+      "body": "The groups work together through three complementary activities.",
+      "layout": "activities",
+      "items": [
+        {
+          "heading": "Skill-based training",
+          "body": "Hands-on training helps women develop useful skills and opportunities to contribute to household income."
+        },
+        {
+          "heading": "Collaborative activities with AAA",
+          "body": "Bring Anganwadi workers, ASHA workers and Auxiliary Nurse Midwives (ANMs) together on a common platform to address children’s health, nutrition and welfare."
+        },
+        {
+          "heading": "Awareness activities",
+          "body": "Regular sessions on maternal and child health cover care before and after childbirth, proper nutrition and healthy practices."
+        }
+      ]
+    },
+    {
+      "heading": "Why SWWA matters",
+      "body": "Combining livelihood skills and health awareness supports women’s independence, strengthens community relationships and promotes healthier families.",
+      "layout": "text",
+      "items": []
+    }
+  ],
+  "overview": "SWWA brings mothers together to learn, support one another and address shared challenges affecting their families. Its approach links economic independence with maternal and child welfare."
+}

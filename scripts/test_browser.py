@@ -82,7 +82,7 @@ try:
                     if path in ('volunteer','internship-program','contact','partnerships'):
                         form=page.locator('main .website-form')
                         expect(form).to_have_count(1)
-                        expect(form.get_by_label('Full name')).to_be_visible()
+                        expect(form.get_by_label('Contact person' if path=='partnerships' else 'Full name')).to_be_visible()
                         expect(form.get_by_role('button')).to_have_count(1)
                         expect(form.locator('.website-submit')).to_have_text({'contact':'Send enquiry','partnerships':'Submit partnership enquiry'}.get(path,'Submit application'))
                         if path=='partnerships':
@@ -349,6 +349,23 @@ try:
             assert len(received)==1 and received[0]['form_kind']==['contact']
             expect(form.locator('[name="full_name"]')).to_have_value('')
             assert page.url==base+'contact/'
+            partner_markup=(fixture/'dist/partnerships/index.html').read_text()
+            page.route(base+'partnerships/',lambda route:route.fulfill(status=200,content_type='text/html',body=partner_markup))
+            page.goto(base+'partnerships/')
+            form=page.locator('.website-form')
+            form.locator('[name="organisation"]').fill('CI organisation')
+            form.locator('[name="full_name"]').fill('CI contact')
+            form.locator('[name="email"]').fill('test@example.org')
+            form.locator('[name="phone"]').fill('9426233488')
+            form.locator('[name="partnership_type"]').select_option('Corporate CSR')
+            form.locator('[name="message"]').fill('Automated partnership fixture')
+            form.locator('[name="consent"]').check()
+            form.locator('.website-submit').click()
+            expect(form.locator('.website-form-status')).to_have_text('Thank you! Your details have been received by Pratibha Foundation.')
+            assert len(received)==2 and received[1]['form_kind']==['partnerships']
+            assert received[1]['partnership_type']==['Corporate CSR']
+            expect(form.locator('[name="organisation"]')).to_have_value('')
+            assert page.url==base+'partnerships/'
             assert not errors,errors
             ctx.close()
         print('PASS: native form submits in place, waits for verified acknowledgement and retains page')

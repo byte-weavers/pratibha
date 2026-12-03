@@ -453,3 +453,8 @@ for slug,spec in schema.items():
     if slug=='contact':
         assert 'class="section contact-details-section"' in markup and 'class="contact-grid"' in markup
 print('PASS: aligned form sections and full-row unpaired inputs, with existing backend schema')
+
+# The footer slogan is shared and must retain its full original wording.
+for p in D.rglob('index.html'):
+    assert '<h2>We can’t help everyone, but everyone can help someone</h2>' in p.read_text(),p
+print('PASS: unchanged shared footer wording')

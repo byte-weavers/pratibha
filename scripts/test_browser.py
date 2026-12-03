@@ -52,6 +52,29 @@ def setup(browser,w,h,motion='no-preference'):
 def no_overflow(page,label):
     widths=page.evaluate('''() => ({actual:document.documentElement.scrollWidth, expected:window.innerWidth})''')
     assert widths['actual']<=widths['expected']+1,(label,widths)
+# Audit rendered word positions, rather than estimating from character count.
+# Report remaining single-word last lines; some narrow cards/long words may
+# need a natural wrap. The desktop footer is a strict one-line requirement.
+wrap_audit=[]
+def heading_lines(page):
+    return page.locator('main h1:visible, main h2:visible, main h3:visible, .footer-action h2:visible').evaluate_all("""els=>els.flatMap(el=>{
+        if(getComputedStyle(el).visibility!=='visible')return [];
+        const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+        const rows=[];let node;
+        while(node=walker.nextNode()){
+            for(const match of node.textContent.matchAll(/\\S+/g)){
+                const r=document.createRange();r.setStart(node,match.index);r.setEnd(node,match.index+match[0].length);
+                const rects=Array.from(r.getClientRects()).filter(b=>b.width>0&&b.height>0);
+                if(!rects.length)continue;
+                const rect=rects[rects.length-1];
+                let row=rows.find(x=>Math.abs(x.top-rect.top)<3);
+                if(!row){row={top:rect.top,words:[]};rows.push(row)}
+                row.words.push(match[0]);
+            }
+        }
+        rows.sort((a,b)=>a.top-b.top);
+        return [{text:el.textContent.trim(),lines:rows.map(r=>r.words),footer:el.matches('.footer-action h2'),wrap:getComputedStyle(el).textWrapStyle,font:parseFloat(getComputedStyle(el).fontSize)}];
+    })""")
 def active(page): return page.locator('.hero-slide.is-active').get_attribute('data-slide')
 try:
     with sync_playwright() as p:
@@ -83,6 +106,32 @@ try:
                         expect(page.locator('.social-footer .social-icon')).to_have_count(len(settings['social_links']))
 
                     no_overflow(page,(theme,w,path))
+                    # Inspect real headings at every page/theme/viewport.
+                    typography=heading_lines(page)
+                    footer=next(x for x in typography if x['footer'])
+                    assert footer['font']>=16,(theme,w,path,footer)
+                    if w>=1100:
+                        assert len(footer['lines'])==1,(theme,w,path,footer)
+                    else:
+                        assert footer['wrap']=='balance',(theme,w,path,footer)
+                        if len(footer['lines'])>1:
+                            assert len(footer['lines'][-1])>=2,(theme,w,path,footer)
+                    footer_box=page.locator('.footer-action h2').bounding_box()
+                    action_box=page.locator('.footer-action .actions').bounding_box()
+                    assert footer_box and action_box
+                    if w>=1100:
+                        assert footer_box['x']+footer_box['width']<=action_box['x']+1,(theme,w,path,footer_box,action_box)
+                        assert page.locator('.footer-action h2').evaluate('(el)=>el.scrollWidth<=el.clientWidth+1'),(theme,w,path)
+                    else:
+                        assert footer_box['y']+footer_box['height']<=action_box['y']+1,(theme,w,path,footer_box,action_box)
+                    for item in typography:
+                        if not item['footer']:
+                            assert item['wrap']=='balance',(theme,w,path,item)
+                        if len(item['lines'])>1 and len(item['lines'][-1])==1:
+                            wrap_audit.append(dict(theme=theme,width=w,page=path or 'home',**item))
+                    if path=='donate' and theme in ('editorial','simple'):
+                        if profile=='full': page.locator('.footer-action').screenshot(path=str(OUT/f'footer-{theme}-{w}.png'))
+
                     # Compact layout budget for every generated page, across all themes.
                     sections=page.locator('main .section:visible').evaluate_all("""els=>els.map(el=>{const s=getComputedStyle(el);return [el.className,parseFloat(s.paddingTop),parseFloat(s.paddingBottom)]})""")
                     for name,top,bottom in sections:
@@ -296,6 +345,9 @@ try:
                 assert not errors,(theme,w,errors)
                 ctx.close()
             print('PASS: '+theme+' at '+', '.join(str(w) for w,h in viewports)+' pixels, all '+str(len(pages))+' pages',flush=True)
+        (OUT/'heading-wrap-audit.json').write_text(json.dumps(wrap_audit,ensure_ascii=False,indent=2),encoding='utf-8')
+        print(f'PASS: responsive footer and balanced heading rules; {len(wrap_audit)} residual single-word heading lines (see heading-wrap-audit.json)',flush=True)
+
         # Slider: desktop rotation, paired text/image, persistent pause on manual selection.
         ctx,page,errors=setup(browser,1440,900)
         page.clock.install()

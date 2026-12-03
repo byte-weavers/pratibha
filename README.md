@@ -38,7 +38,7 @@ test_site.py checks 17 page outputs, internal link and asset targets, heading pr
 
 ## Design comparison and CMS onboarding
 
-Three preview themes are supported: Community Roots (green/ivory editorial serif), Bright Futures (teal, centered wide hero), and Editorial (navy/marigold). The home page preview toolbar and `?theme=roots`, `?theme=hope`, `?theme=editorial` select a session-only look; the CMS Website settings > Published website theme sets the real default. Remove the preview toolbar before production.
+Four preview themes are supported: Community Roots, Bright Futures, Editorial and Simple (white, quiet green accents and minimal ornament). Use `?theme=roots`, `?theme=hope`, `?theme=editorial` or `?theme=simple` for individual page previews. CMS Website settings > Published website theme sets the actual site-wide default; no public theme switcher.
 
 1. Visit https://app.pagescms.org/ and sign in using GitHub.
 2. Install/authorize the Pages CMS GitHub App for **byte-weavers/pratibha only**. This requires the repository owner's explicit approval.
@@ -49,7 +49,7 @@ Three preview themes are supported: Community Roots (green/ivory editorial serif
 
 ## Browser regression gate
 
-The deployment workflow installs pinned Playwright and Chromium and tests every generated page across three viewport sizes (360, 768, 1440 px) and all three themes. It tests overflow, slideshow controls and rotation, mobile navigation, reduced-motion behavior, search, gallery filtering and theme persistence. The `visual-review` artifact contains full-page screenshots for manual review. External requests are blocked in these tests to prove local fallback behavior; this does not validate the third-party image URLs, donations, CMS authentication, form submissions, Safari or physical devices.
+The deployment workflow installs pinned Playwright and Chromium and tests every generated page across three viewport sizes (360, 768, 1440 px) and all four themes. It tests overflow, slideshow controls and rotation, mobile navigation, reduced-motion behavior, search, gallery filtering and theme persistence. The `visual-review` artifact contains full-page screenshots for manual review. External requests are blocked in these tests to prove local fallback behavior; this does not validate the third-party image URLs, donations, CMS authentication, form submissions, Safari or physical devices.
 
 Run locally after building:
     python -m pip install playwright==1.56.0
@@ -84,7 +84,7 @@ Keep the approved information hierarchy unchanged. Give each major section one l
 A live Pages CMS edit confirmed that blank optional fields may be omitted from saved JSON. The structural validation now permits omitted optional fields while rejecting unknown keys and missing explicitly required fields. Existing CMS edits are preserved.
 
 ## Deployment performance — 2026-12-02
-One workflow selects full or fast validation using the diff from the last successful main deployment. Content JSON and image-only changes with the same published theme use fast mode: structural tests and the published theme on mobile and desktop (34 page layouts), plus the existing interaction tests. Source, CSS, scripts, CMS schema, theme changes, uncertain history and manual runs use full mode (153 layouts). Pinned pip dependencies and the Chromium headless shell are cached; browser launch is checked, with installation fallback. Playwright virtual time exercises slider intervals without real waits. Screenshots are generated on full runs; fast runs attempt a failure screenshot. Active publishing is not cancelled; newer queued pushes supersede older queued pushes, and classification checks all accumulated changes since the last success. No content or DNS changes.
+One workflow selects full or fast validation using the diff from the last successful main deployment. Content JSON and image-only changes with the same published theme use fast mode: structural tests and the published theme on mobile and desktop (34 page layouts), plus the existing interaction tests. Source, CSS, scripts, CMS schema, theme changes, uncertain history and manual runs use full mode (204 layouts). Pinned pip dependencies and the Chromium headless shell are cached; browser launch is checked, with installation fallback. Playwright virtual time exercises slider intervals without real waits. Screenshots are generated on full runs; fast runs attempt a failure screenshot. Active publishing is not cancelled; newer queued pushes supersede older queued pushes, and classification checks all accumulated changes since the last success. No content or DNS changes.
 
 ## Gallery bulk uploads — 2026-12-02
 Gallery albums now use a native Pages CMS multi-image field (`options.multiple: true`, `unique: true`). The migration retains every existing image in its original album and order. Default alt text is derived from the album title (or optional description prefix); existing generated descriptions are preserved and optional per-image descriptions override the default. Open Gallery, expand an album, choose or upload multiple files in Album photographs, then save. Empty albums are supported. Media filenames are URL-safe. No changes to gallery appearance or DNS. Actual multi-file selection/upload in the authenticated CMS requires owner-side testing.

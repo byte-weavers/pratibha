@@ -21,7 +21,7 @@ pages=json.loads((DIST/'search-index.json').read_text())
 profile=os.environ.get('TEST_PROFILE','full')
 assert profile in ('full','fast')
 settings=json.loads((ROOT/'content/settings.json').read_text())
-themes=('roots','hope','editorial') if profile=='full' else (settings.get('theme','editorial'),)
+themes=('roots','hope','editorial','simple') if profile=='full' else (settings.get('theme','editorial'),)
 viewports=[(360,800),(768,1024),(1440,1000)] if profile=='full' else [(360,800),(1440,1000)]
 print(f'TEST_PROFILE={profile}; {len(themes)*len(viewports)*len(pages)} page-layout combinations',flush=True)
 def screenshot(page,name):
@@ -95,6 +95,11 @@ try:
                         expect(page.locator('.donation-panel .actions a')).to_have_count(2)
                     if theme=='editorial' and path:
                         screenshot(page,f'compact-{path}-{w}.png')
+                    if theme=='simple':
+                        assert page.locator('body').evaluate('(el)=>getComputedStyle(el).backgroundColor')=='rgb(255, 255, 255)'
+                        assert page.locator('footer').evaluate('(el)=>getComputedStyle(el).backgroundColor')=='rgb(247, 249, 247)'
+                        assert donation.evaluate('(el)=>getComputedStyle(el).color')=='rgb(255, 255, 255)'
+                        if path: screenshot(page,f'simple-{path}-{w}.png')
                     if path in ('volunteer','internship-program','contact','partnerships'):
                         form=page.locator('main .website-form')
                         expect(form).to_have_count(1)
@@ -225,6 +230,12 @@ try:
                             screenshot(page,f'hero-world-map-{w}.png')
                         else:
                             assert 'world-map-overlay.svg' not in hero_background,(theme,w,hero_background)
+                        if theme=='simple':
+                            assert hero_background=='none'
+                            assert page.locator('.hero').evaluate('(el)=>getComputedStyle(el).backgroundColor')=='rgb(255, 255, 255)'
+                            assert page.locator('.hero-slider').evaluate('(el)=>getComputedStyle(el).boxShadow')=='none'
+                            assert page.locator('.impact-section').bounding_box()['y']<page.locator('.programme-section').bounding_box()['y']
+                            expect(page.locator('.slide-message.is-active .actions a')).to_have_count(2)
                         if theme=='editorial':
                             assert page.locator('.hero').evaluate("(el)=>getComputedStyle(el).backgroundColor")=='rgb(19, 44, 64)'
                             assert page.locator('.impact-section').bounding_box()['y']<page.locator('.programme-section').bounding_box()['y']
@@ -299,6 +310,8 @@ try:
         page.goto(base+'?theme=hope')
         expect(page.locator('body')).to_have_attribute('data-theme','hope')
         expect(page.locator('.theme-preview')).to_have_count(0)
+        page.goto(base+'?theme=simple')
+        expect(page.locator('body')).to_have_attribute('data-theme','simple')
         page.evaluate("sessionStorage.setItem('prathibha-preview-theme','roots')")
         page.goto(base+'project/')
         expect(page.locator('body')).to_have_attribute('data-theme',default_theme)

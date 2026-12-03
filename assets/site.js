@@ -77,7 +77,7 @@ document.querySelectorAll('.hybrid-hero').forEach(root=>{
 
 /* Preview-only design comparison; CMS controls the published default. */
 (()=>{
- const valid=['roots','hope','editorial'],body=document.body,defaultTheme=body.dataset.theme||'editorial';
+ const valid=['roots','hope','editorial','simple'],body=document.body,defaultTheme=body.dataset.theme||'editorial';
  const requested=new URLSearchParams(location.search).get('theme');
  function layout(t){
    const hero=document.querySelector('.hero-grid'),content=document.querySelector('.home-content');
@@ -88,7 +88,7 @@ document.querySelectorAll('.hybrid-hero').forEach(root=>{
    else{hero.append(copy,slider,quick);}
    const strip=content.querySelector('.strip'),mission=content.querySelector('.mission'),programmes=content.querySelector('.programme-section');
    const impact=content.querySelector('.impact-section');
-   if(strip&&mission&&programmes){if(t==='roots'){strip.after(mission,programmes);if(impact)programmes.after(impact);}else if(t==='editorial'){strip.after(...[impact,programmes,mission].filter(Boolean));}else{strip.after(programmes,mission);if(impact)mission.after(impact);}}
+   if(strip&&mission&&programmes){if(t==='roots'){strip.after(mission,programmes);if(impact)programmes.after(impact);}else if(t==='editorial'||t==='simple'){strip.after(...[impact,programmes,mission].filter(Boolean));}else{strip.after(programmes,mission);if(impact)mission.after(impact);}}
  }
  const selected=valid.includes(requested)?requested:defaultTheme;
  body.dataset.theme=selected;

@@ -35,9 +35,14 @@
               {
                 "value": "editorial",
                 "label": "Editorial"
+              },
+              {
+                "value": "simple",
+                "label": "Simple"
               }
             ]
-          }
+          },
+          "description": "Choose the published website design. Simple uses a white background, restrained green accents, compact typography and minimal decoration. All themes use the same content and forms."
         },
         {
           "name": "name",

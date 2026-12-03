@@ -43,7 +43,7 @@ assert page.count('fetchpriority=high')>=1 and page.count('data-src="')<=n-1
 assert 'class="hero-site-heading"' in page and 'class="hybrid-hero"' not in page # combined class is hero hybrid-hero
 assert page.count('hero-slide is-active')==min(1,n)
 settings=json.loads((R/'content/settings.json').read_text())
-assert settings.get('theme','roots') in ('roots','hope','editorial')
+assert settings.get('theme','roots') in ('roots','hope','editorial','simple')
 assert 'assets/themes.css?' in page and 'class="theme-preview"' not in page
 assert f'data-theme="{settings.get("theme","editorial")}"' in page
 assert (D/'uploads/slider-test-education.svg').is_file()
@@ -382,11 +382,15 @@ with tempfile.TemporaryDirectory() as folder:
     (temp/'uploads').mkdir()
     path=temp/'content/settings.json'
     changed=json.loads(path.read_text())
+    changed['theme']='simple'
     changed['impact']=[{'value':'40,000+','label':'Children'},{'value':'1,200','label':'Women'},{'value':'0','label':'New category'},{'label':'Incomplete'}]
     path.write_text(json.dumps(changed),encoding='utf-8')
     subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
     html=(temp/'dist/index.html').read_text()
     assert html.count('class="impact-stat"')==3
+    assert 'data-theme="simple"' in html
+    assert all('data-theme="simple"' in p.read_text() for p in (temp/'dist').rglob('index.html'))
+    assert (temp/'dist/assets/simple.css').is_file()
     assert 'data-count="40000" data-suffix="+">40,000+' in html
     assert 'data-count="1200" data-suffix="">1,200' in html
     assert 'data-count="0" data-suffix="">0' in html
@@ -429,3 +433,9 @@ for member in mapping['members']:
     assert local.is_file() and local.stat().st_size==member['bytes']
     assert hashlib.sha256(local.read_bytes()).hexdigest()==member['sha256']
 print('PASS: seven unique original team portrait source mappings and migrated asset hashes')
+
+# CMS and generator support the same four selectable themes.
+theme_field=next(x for x in next(x for x in config['content'] if x['name']=='settings')['fields'] if x['name']=='theme')
+assert [x['value'] for x in theme_field['options']['values']]==['roots','hope','editorial','simple']
+assert 'assets/simple.css?' in (D/'index.html').read_text()
+print('PASS: fourth CMS theme, Simple, static publishing and shared content')

@@ -439,3 +439,17 @@ theme_field=next(x for x in next(x for x in config['content'] if x['name']=='set
 assert [x['value'] for x in theme_field['options']['values']]==['roots','hope','editorial','simple']
 assert 'assets/simple.css?' in (D/'index.html').read_text()
 print('PASS: fourth CMS theme, Simple, static publishing and shared content')
+
+# All permanent native forms share one aligned heading-and-form section.
+for slug,spec in schema.items():
+    markup=(D/slug/'index.html').read_text()
+    assert markup.count('class="section form-section"')==1,slug
+    form_section=markup.split('class="section form-section"',1)[1].split('</section>',1)[0]
+    assert 'class="section-head"' in form_section and 'class="form-entry website-form-entry"' in form_section
+    assert form_section.index('class="section-head"')<form_section.index('class="form-entry website-form-entry"')
+    wide={'volunteer':{'full_name','organisation'},'internship-program':{'full_name','start_date'},'contact':{'phone'},'partnerships':set()}[slug]
+    for key in wide:
+        assert f'class="website-field form-wide"><label for="website-{key}"' in form_section,(slug,key)
+    if slug=='contact':
+        assert 'class="section contact-details-section"' in markup and 'class="contact-grid"' in markup
+print('PASS: aligned form sections and full-row unpaired inputs, with existing backend schema')

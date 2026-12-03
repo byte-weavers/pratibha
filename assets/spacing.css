@@ -73,3 +73,35 @@ body[data-theme] footer .bottom{margin-top:24px;padding-top:14px}
  body[data-theme] main .website-fields{gap:14px}
  body[data-theme] main .footer-grid{gap:18px}
 }
+
+/* Consistent alignment by content width, not blanket centred text.
+   Forms have a shared centred 850px column including the section title.
+   Other sections retain their common page gutter and left reading edge. */
+body[data-theme] main .form-section>.wrap{
+ max-width:calc(850px + 2 * var(--page-gutter));
+}
+body[data-theme] main .form-section .section-head{
+ display:block;text-align:left;margin:0 0 var(--heading-gap);
+}
+body[data-theme] main .form-section .website-form-entry{
+ width:100%;max-width:none;margin:0;
+}
+body[data-theme] main .website-form-entry h3{
+ font-size:clamp(1.22rem,1.9vw,1.65rem);line-height:1.35;margin:0 0 10px;
+}
+body[data-theme] main .website-form-entry>p{max-width:72ch}
+body[data-theme] main .website-fields{align-items:start}
+body[data-theme] main .contact-grid{gap:var(--card-gap)}
+body[data-theme] main .contact-grid .panel{min-width:0}
+body[data-theme] main .programme-layout{max-width:1320px}
+body[data-theme] main .programme-layout .programme-nav,
+body[data-theme] main .programme-layout .programme-main{max-width:1060px;margin-inline:0}
+body[data-theme] main .section .searchbox{margin:0 0 12px}
+body[data-theme] main .section .searchbox+ p{margin-bottom:14px}
+body[data-theme] main .admin-modules{margin-top:18px}
+@media(max-width:720px){
+ body[data-theme] main .form-section>.wrap{max-width:100%}
+ body[data-theme] main .website-form-entry h3{font-size:1.3rem}
+ body[data-theme] main .programme-layout .programme-nav,
+ body[data-theme] main .programme-layout .programme-main{max-width:none}
+}

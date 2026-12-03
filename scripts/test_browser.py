@@ -90,6 +90,11 @@ try:
                     if path:
                         head_padding=page.locator('.page-head').evaluate("(el)=>parseFloat(getComputedStyle(el).paddingTop)")
                         assert head_padding<=34.1,(theme,w,path,head_padding)
+                    # Every ordinary section title should share the left reading
+                    # edge of its primary content block (including narrow forms).
+                    aligned=page.locator('main .section > .wrap').evaluate_all("""els=>els.flatMap(wrap=>{const head=wrap.querySelector(':scope > .section-head h2');const child=wrap.querySelector(':scope > .section-head + .website-form-entry, :scope > .section-head + .gridcards, :scope > .section-head + .team-grid, :scope > .section-head + .programs, :scope > .section-head + .donation-panel, :scope > .section-head + .contact-grid, :scope > .section-head + .programme-related-grid, :scope > .section-head + .section-intro, :scope > .section-head + .searchbox, :scope > .section-head + .join-grid');return head&&child&&!wrap.closest('[hidden]')?[[head.getBoundingClientRect().x,child.getBoundingClientRect().x,wrap.parentElement.className]]:[]})""")
+                    for hx,cx,section_name in aligned:
+                        assert abs(hx-cx)<=1.1,(theme,w,path,section_name,hx,cx)
                     if path=='donate':
                         expect(page.locator('.donation-panel')).to_be_visible()
                         expect(page.locator('.donation-panel .actions a')).to_have_count(2)
@@ -103,6 +108,28 @@ try:
                     if path in ('volunteer','internship-program','contact','partnerships'):
                         form=page.locator('main .website-form')
                         expect(form).to_have_count(1)
+                        group=page.locator('main .form-section')
+                        expect(group).to_have_count(1)
+                        heading=group.locator('.section-head h2').bounding_box()
+                        card=group.locator('.website-form-entry').bounding_box()
+                        assert heading and card and abs(heading['x']-card['x'])<=1,(theme,w,path,heading,card)
+                        assert 0<=card['y']-heading['y']-heading['height']<=24,(theme,w,path,heading,card)
+                        assert card['width']<=850.1 and abs(card['x']+card['width']/2-w/2)<=1.5,(theme,w,path,card)
+                        field_grid=form.locator('.website-fields').bounding_box()
+                        assert field_grid
+                        # Each visible row fills the grid: no abandoned half-width cell.
+                        rows=form.locator('.website-fields > *').evaluate_all("""els=>els.map(el=>{const b=el.getBoundingClientRect();return [b.x,b.y,b.width]})""")
+                        groups={}
+                        for x,y,width in rows: groups.setdefault(round(y),[]).append((x,width))
+                        for row in groups.values():
+                            assert abs(min(x for x,width in row)-field_grid['x'])<=1.1,(theme,w,path,row,field_grid)
+                            assert abs(max(x+width for x,width in row)-(field_grid['x']+field_grid['width']))<=1.1,(theme,w,path,row,field_grid)
+                        if path=='contact':
+                            contact_heading=page.locator('.contact-details-section .section-head h2').bounding_box()
+                            contact_grid=page.locator('.contact-grid').bounding_box()
+                            assert contact_heading and contact_grid and abs(contact_heading['x']-contact_grid['x'])<=1
+                        if theme in ('editorial','simple'):
+                            screenshot(page,f'form-alignment-{theme}-{path}-{w}.png')
                         expect(form.get_by_label('Contact person' if path=='partnerships' else 'Full name')).to_be_visible()
                         expect(form.get_by_role('button')).to_have_count(1)
                         expect(form.locator('.website-submit')).to_have_text({'contact':'Send enquiry','partnerships':'Submit partnership enquiry'}.get(path,'Submit application'))
@@ -132,6 +159,12 @@ try:
                         expect(page.locator('.programme-group')).to_have_count(4)
                         expect(page.locator('.programme-item')).to_have_count(sum(len(g.get('items') or []) for g in data['sections']))
                         expect(page.locator('.programme-nav a')).to_have_count(4)
+                        page_heading=page.locator('.page-head h1').bounding_box()
+                        overview_heading=page.locator('.programme-overview h2').bounding_box()
+                        programme_nav=page.locator('.programme-nav').bounding_box()
+                        first_panel=page.locator('.programme-group').first.bounding_box()
+                        assert page_heading and overview_heading and programme_nav and first_panel
+                        assert max(x['x'] for x in (page_heading,overview_heading,programme_nav,first_panel))-min(x['x'] for x in (page_heading,overview_heading,programme_nav,first_panel))<=1.1,(theme,w,path,page_heading,overview_heading,programme_nav,first_panel)
                         activity=page.locator('.programme-group').filter(has=page.locator('ol.programme-items.activities'))
                         expect(activity).to_have_count(1)
                         expect(activity.locator('h2')).to_have_count(1)

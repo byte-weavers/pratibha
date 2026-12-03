@@ -115,7 +115,7 @@
         },
         {
           "name": "social_links",
-          "label": "Social links",
+          "label": "Social media profiles",
           "type": "object",
           "list": true,
           "fields": [
@@ -129,7 +129,8 @@
               "label": "Url",
               "type": "string"
             }
-          ]
+          ],
+          "description": "Public HTTPS profile links for the foundation. Icons appear in the top contact strip and footer; recognised platforms automatically use their icon."
         },
         {
           "name": "supporters",
@@ -820,7 +821,7 @@
     },
     {
       "name": "team",
-      "label": "Team members & photos",
+      "label": "Team members, photos & testimonies",
       "type": "file",
       "path": "content/team.json",
       "fields": [
@@ -867,6 +868,13 @@
                 ],
                 "rename": "safe"
               }
+            },
+            {
+              "name": "testimony",
+              "label": "Personal testimony (optional)",
+              "type": "text",
+              "required": false,
+              "description": "Add the team member’s approved personal statement. It appears below their photograph, name and role. Leave blank to hide the testimony."
             }
           ]
         }

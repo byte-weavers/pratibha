@@ -75,9 +75,11 @@ team=json.loads((R/'content/team.json').read_text())
 team_config=next(x for x in config['content'] if x['name']=='team')
 image_field=next(x for x in next(f for f in team_config['fields'] if f['name']=='members')['fields'] if x['name']=='image')
 assert image_field['type']=='image' and image_field.get('required') is False
+assert any(x['name']=='testimony' and x['type']=='text' and x.get('required') is False for x in next(f for f in team_config['fields'] if f['name']=='members')['fields'])
 team_page=(D/'team/index.html').read_text()
 assert team_page.count('class="team-photo"')==sum(bool(m.get('image')) for m in team['members'])
 assert 'class=placeholder' not in team_page
+assert team_page.count('class="team-testimony"')==sum(bool(str(m.get('testimony') or '').strip()) for m in team['members'])
 with tempfile.TemporaryDirectory() as folder:
     temp=Path(folder)
     for name in ('content','assets','scripts'):
@@ -87,12 +89,18 @@ with tempfile.TemporaryDirectory() as folder:
     fixture=json.loads((temp/'content/team.json').read_text())
     for m in fixture['members']: m.pop('image',None)
     fixture['members'][0]['image']='/uploads/slider-test-education.svg'
+    for m in fixture['members']: m['testimony']=''
+    fixture['members'][0]['testimony']='Test statement <safe> & approved.'
+    fixture['members'][1]['testimony']='Test statement without portrait.'
     (temp/'content/team.json').write_text(json.dumps(fixture),encoding='utf-8')
     subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
     sample=(temp/'dist/team/index.html').read_text()
     assert sample.count('class="team-photo"')==1
     assert 'src="../uploads/slider-test-education.svg"' in sample
     assert 'class=placeholder' not in sample
+    assert sample.count('class="team-testimony"')==2
+    assert 'Test statement &lt;safe&gt; &amp; approved.' in sample
+    assert 'Test statement without portrait.' in sample
 print('PASS: optional team portraits, CMS upload path, and names-only directory')
 
 for slug,expected_counts in {'sky':[3,4,2,0],'swwa':[3,3,3,0],'coat':[3,3,6,0]}.items():
@@ -348,3 +356,17 @@ assert actual.empty['no-past']==bool(expected_past)
 assert set(expected_feature)=={key for key,visible in homepage.features if visible}
 assert homepage.empty.get('upcoming-events',True)==(not expected_feature)
 print('PASS: real CMS events rendered in correct IST upcoming/archive sections and homepage on initial HTML')
+
+# All pages share the simplified main nav; volunteer remains accessible elsewhere.
+from html import unescape
+for p in D.rglob('index.html'):
+    markup=p.read_text()
+    nav=markup.split('id="navigation"',1)[1].split('</nav>',1)[0]
+    assert re.findall(r'<a [^>]*>([^<]+)</a>',nav)==['Home','About us','Our work','Gallery','Events','Contact'],p
+    assert 'Become a volunteer' in markup,p
+    for item in settings.get('social_links') or []:
+        if str(item.get('url') or '').startswith('https://') and item.get('label'):
+            target=unescape(item['url'])
+            assert markup.count('class="social-icon"')>=2,p
+            assert target in unescape(markup),p
+print('PASS: simplified navigation, editable optional team testimonies and social links')

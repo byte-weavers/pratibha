@@ -5,31 +5,38 @@
     {
       "name": "Sachin",
       "role": "Founder",
-      "image": "/uploads/original/1b3b6d72696b-4.webp"
+      "image": "/uploads/original/1b3b6d72696b-4.webp",
+      "testimony": ""
     },
     {
       "name": "Nija",
-      "role": "Project Manager"
+      "role": "Project Manager",
+      "testimony": ""
     },
     {
       "name": "Shilpa",
-      "role": "Legal Consultant"
+      "role": "Legal Consultant",
+      "testimony": ""
     },
     {
       "name": "Aditi",
-      "role": "Project Coordinator"
+      "role": "Project Coordinator",
+      "testimony": ""
     },
     {
       "name": "Neha",
-      "role": "Graphic Media Coordinator"
+      "role": "Graphic Media Coordinator",
+      "testimony": ""
     },
     {
       "name": "Yatin",
-      "role": "HR Consultant"
+      "role": "HR Consultant",
+      "testimony": ""
     },
     {
       "name": "Dhruv",
-      "role": "Communication Consultant"
+      "role": "Communication Consultant",
+      "testimony": ""
     }
   ]
 }

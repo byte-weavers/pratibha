@@ -282,3 +282,16 @@ body[data-theme] .programme-more h2{font-size:1.8rem}
 
 /* Programme image is optional; avoid reserving an empty image column. */
 .programme-overview-grid:not(.has-photo){grid-template-columns:1fr}
+
+/* Accessible social links and optional team testimony. */
+.top .wrap{align-items:center}
+.top-contact{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.social-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.social-icon{width:36px;height:36px;min-width:36px;border:1px solid currentColor;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:inherit;transition:background .2s,color .2s}
+.social-icon:hover{background:#fff;color:#132c40;--social-icon-cutout:#fff}
+.social-header{color:#fff;--social-icon-cutout:#132c40}
+.social-footer{margin-top:18px;color:inherit;--social-icon-cutout:var(--dark,#132c40)}
+.team-testimony{margin:18px 0 0;padding:15px 0 0;border-top:1px solid var(--line);text-align:left}
+.team-testimony-label{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px}
+.team-member-copy .team-testimony p{white-space:pre-line;overflow-wrap:anywhere;font-size:.95rem;line-height:1.65;font-style:italic;color:var(--ink)}
+@media(max-width:720px){.top .wrap{padding-top:5px;padding-bottom:5px}.top-contact{justify-content:center;gap:10px}.social-icon{width:32px;height:32px;min-width:32px}.social-icon svg{width:17px;height:17px}}

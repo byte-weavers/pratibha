@@ -7,12 +7,38 @@ BUILD_IST_DAY=datetime.now(ZoneInfo('Asia/Kolkata')).date().isoformat()
 ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'dist'
 C={p.stem:json.loads(p.read_text(encoding='utf-8')) for p in (ROOT/'content').glob('*.json')}; S=C['settings']; H=C['home']; PROGRAMS=[C[x] for x in ('sky','swwa','coat')]
 e=lambda v:html.escape(str(v or ''),quote=True)
-NAV=[('','Home'),('about','About us'),('project','Our work'),('gallery','Gallery'),('events','Events'),('volunteer','Volunteer'),('contact','Contact')]
+NAV=[('','Home'),('about','About us'),('project','Our work'),('gallery','Gallery'),('events','Events'),('contact','Contact')]
 def url(v,base):
     v=str(v or '').strip()
     if v.startswith('https://') and urlsplit(v).hostname: return e(v)
     if v.startswith('/uploads/') and '..' not in v.split('/'): return e(base+v.lstrip('/'))
     return ''
+# Local inline icons: no third-party fonts, trackers or scripts.
+SOCIAL_ICONS={
+    'facebook':'<path fill="currentColor" d="M14 21v-8h2.8l.4-3H14V8c0-.9.3-1.5 1.6-1.5H17V3.8c-.5-.1-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2V10H8v3h2.5v8z"/>',
+    'instagram':'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/>',
+    'linkedin':'<path fill="currentColor" d="M4 9h3v11H4zM5.5 4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6M10 9h3v1.5c.7-1.1 1.8-1.8 3.3-1.8 2.8 0 4.2 1.8 4.2 4.8V20h-3v-5.9c0-1.7-.6-2.7-2-2.7-1.5 0-2.4 1-2.4 2.9V20H10z"/>',
+    'youtube':'<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="m10 9 5 3-5 3z" fill="var(--social-icon-cutout,#132c40)"/>',
+    'x':'<path fill="none" stroke="currentColor" stroke-width="2" d="m4 3 16 18M20 3 4 21M4 3h4l12 18h-4z"/>',
+    'whatsapp':'<path fill="none" stroke="currentColor" stroke-width="2" d="M4.5 16a9 9 0 1 1 3.5 3.5L3 21z"/><path fill="currentColor" d="M8 7c-2 1 1 8 6 9 2 0 3-2 2-3l-2-1-1 1c-2-1-3-2-3-4l1-1-1-2z"/>',
+    'link':'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m10 14 4-4M8 15l-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m2 8a3 3 0 0 0 4 0l4-4a3 3 0 0 0-4-4l-1 1"/>'
+}
+SOCIAL_DOMAINS={'facebook.com':'facebook','fb.com':'facebook','instagram.com':'instagram','linkedin.com':'linkedin','youtube.com':'youtube','youtu.be':'youtube','twitter.com':'x','x.com':'x','whatsapp.com':'whatsapp','wa.me':'whatsapp'}
+def social_icons(base,placement):
+    links=[]
+    for item in S.get('social_links') or []:
+        if not isinstance(item,dict): continue
+        value=str(item.get('url') or '').strip()
+        label=str(item.get('label') or '').strip()
+        try:
+            parsed=urlsplit(value)
+            if parsed.scheme!='https' or not parsed.hostname or not label or parsed.username or parsed.password: continue
+            host=parsed.hostname.lower()
+        except ValueError: continue
+        network=next((n for domain,n in SOCIAL_DOMAINS.items() if host==domain or host.endswith('.'+domain)),'link')
+        icon=SOCIAL_ICONS[network]
+        links.append(f'<a class="social-icon" href="{e(value)}" aria-label="{e(label)}" title="{e(label)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">{icon}</svg></a>')
+    return f'<div class="social-links social-{placement}" role="group" aria-label="Follow Pratibha Foundation on social media">{"".join(links)}</div>' if links else ''
 def link(path,base): return base+(e(path.strip('/'))+'/' if path else '')
 def btn(label,href,style='primary'): return f'<a class="btn {style}" href="{href}">{e(label)}</a>' if href else ''
 def pic(v,alt,base,cls='',eager=False):
@@ -241,10 +267,10 @@ def theme_switcher(base):
 def render(slug,title,description,body):
     b='../' if slug else './'; name=e(S['name']); email=e(S['email']); phone=e(S['phone']); tel=re.sub(r'[^+0-9]','',S['phone']); nav=''.join(f'<a href="{link(p,b)}"'+(' aria-current="page"' if slug==p else '')+f'>{e(t)}</a>' for p,t in NAV)
     foot=lambda items:''.join(f'<a href="{link(p,b)}">{e(t)}</a>' for p,t in items)
-    social=''.join(f'<a href="{url(x.get("url"),b)}">{e(x.get("label"))}</a>' for x in S.get('social_links',[]) if url(x.get('url'),b))
+    social=social_icons(b,'footer'); header_social=social_icons(b,'header')
     policies=''.join(f'<a href="{url(S.get(k),b)}">{t}</a>' for k,t in [('privacy_url','Privacy policy'),('terms_url','Terms of use'),('refund_url','Refund policy')] if url(S.get(k),b))
     event_bars,event_dialogs=event_promotions(b)
-    doc=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | {name}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#172d45"><link rel="stylesheet" href="{b}assets/site.css?v={REV}"><link rel="stylesheet" href="{b}assets/themes.css?v={REV}"><link rel="stylesheet" href="{b}assets/editorial.css?v={REV}"><link rel="stylesheet" href="{b}assets/carousel.css?v={REV}"><link rel="stylesheet" href="{b}assets/events.css?v={REV}"><link rel="stylesheet" href="{b}assets/forms.css?v={REV}"><script defer src="{b}assets/site.js?v={REV}"></script><script defer src="{b}assets/forms.js?v={REV}"></script><meta name="robots" content="noindex,nofollow"></head><body data-theme="{THEME}"><a class="skip" href="#main">Skip to content</a>{event_bars}<div class="top"><div class="wrap"><span>Rooted in communities · Vadodara, Gujarat</span><a href="tel:{tel}">{phone}</a></div></div><header><div class="wrap nav"><a class="brand" href="{b}">{pic(S.get('logo'),'Pratibha Foundation',b,eager=True)}<span class="brand-fallback"><span class="brand-mark" aria-hidden="true">P</span><span>Pratibha<small>FOUNDATION</small></span></span></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="navlinks" id="navigation" aria-label="Main navigation">{nav}<a href="{link('search',b)}">Search</a></nav><a class="btn primary header-donate" href="{url(S.get('donation_url'),b) or link('donate',b)}">Donate now</a></div></header><main id="main">{body}</main><footer><div class="footer-action"><div class="wrap footer-action-inner"><h2>We can’t help everyone, but everyone can help someone</h2><div class="actions">{donate(b)}{btn('Become a volunteer',link('volunteer',b),'secondary')}</div></div></div><div class="wrap"><div class="footer-grid"><div><div class="footer-title">{name}</div><p>Opportunity, equality and dignity for children and communities.</p></div><div><h3>Discover</h3><div class="links">{foot([('about','About us'),('team','Our team'),('project','Programmes'),('gallery','Gallery'),('events','Events')])}</div></div><div><h3>Get involved</h3><div class="links">{foot([('volunteer','Volunteer'),('internship-program','Internships'),('partnerships','Partnerships'),('donate','Donate')])}{social}</div></div><div><h3>Contact</h3><address>{e(S['address'])}</address><div class="links"><a href="tel:{tel}">{phone}</a><a href="mailto:{email}">{email}</a></div></div><div class="bottom"><span>© {date.today().year} {name} · Review preview</span><div>{policies} <a href="{link('admin',b)}">Content editor</a></div></div></div></footer>{event_dialogs}</body></html>'''
+    doc=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | {name}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#172d45"><link rel="stylesheet" href="{b}assets/site.css?v={REV}"><link rel="stylesheet" href="{b}assets/themes.css?v={REV}"><link rel="stylesheet" href="{b}assets/editorial.css?v={REV}"><link rel="stylesheet" href="{b}assets/carousel.css?v={REV}"><link rel="stylesheet" href="{b}assets/events.css?v={REV}"><link rel="stylesheet" href="{b}assets/forms.css?v={REV}"><script defer src="{b}assets/site.js?v={REV}"></script><script defer src="{b}assets/forms.js?v={REV}"></script><meta name="robots" content="noindex,nofollow"></head><body data-theme="{THEME}"><a class="skip" href="#main">Skip to content</a>{event_bars}<div class="top"><div class="wrap"><span>Rooted in communities · Vadodara, Gujarat</span><div class="top-contact"><a href="tel:{tel}">{phone}</a>{header_social}</div></div></div><header><div class="wrap nav"><a class="brand" href="{b}">{pic(S.get('logo'),'Pratibha Foundation',b,eager=True)}<span class="brand-fallback"><span class="brand-mark" aria-hidden="true">P</span><span>Pratibha<small>FOUNDATION</small></span></span></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="navlinks" id="navigation" aria-label="Main navigation">{nav}</nav><a class="btn primary header-donate" href="{url(S.get('donation_url'),b) or link('donate',b)}">Donate now</a></div></header><main id="main">{body}</main><footer><div class="footer-action"><div class="wrap footer-action-inner"><h2>We can’t help everyone, but everyone can help someone</h2><div class="actions">{donate(b)}{btn('Become a volunteer',link('volunteer',b),'secondary')}</div></div></div><div class="wrap"><div class="footer-grid"><div><div class="footer-title">{name}</div><p>Opportunity, equality and dignity for children and communities.</p></div><div><h3>Discover</h3><div class="links">{foot([('about','About us'),('team','Our team'),('project','Programmes'),('gallery','Gallery'),('events','Events')])}</div></div><div><h3>Get involved</h3><div class="links">{foot([('volunteer','Volunteer'),('internship-program','Internships'),('partnerships','Partnerships'),('donate','Donate')])}</div>{social}</div><div><h3>Contact</h3><address>{e(S['address'])}</address><div class="links"><a href="tel:{tel}">{phone}</a><a href="mailto:{email}">{email}</a></div></div><div class="bottom"><span>© {date.today().year} {name} · Review preview</span><div>{policies} <a href="{link('admin',b)}">Content editor</a></div></div></div></footer>{event_dialogs}</body></html>'''
     dest=OUT/slug/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(doc,encoding='utf-8')
     index.append(dict(path=slug,title=title,description=description))
 if OUT.exists(): shutil.rmtree(OUT)
@@ -267,7 +293,9 @@ for slug in ['about','volunteer','internship-program']:
 p=C['team'];members=[]
 for x in p['members']:
     photo=pic(x.get('image'),x['name'],b,'team-photo')
-    members.append(f'<article class="panel team-member{" has-photo" if photo else ""}">{photo}<div class="team-member-copy"><h3>{e(x["name"])}</h3><p>{e(x["role"])}</p></div></article>')
+    testimony=str(x.get('testimony') or '').strip()
+    quote=f'<blockquote class="team-testimony"><span class="team-testimony-label">In their words</span><p>{e(testimony)}</p></blockquote>' if testimony else ''
+    members.append(f'<article class="panel team-member{" has-photo" if photo else ""}">{photo}<div class="team-member-copy"><h3>{e(x["name"])}</h3><p>{e(x["role"])}</p>{quote}</div></article>')
 render('team',p['title'],p['intro'],header(p['title'],p['intro'])+section('Team Pratibha','<div class="team-grid">'+''.join(members)+'</div>','team-section'))
 p=C['gallery']; albums=[]
 for a in p['albums']:

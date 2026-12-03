@@ -77,6 +77,10 @@ try:
                     assert dbox and brand and dbox['height']>=44 and dbox['x']>=brand['x']+brand['width']-1,(theme,w,path,dbox,brand)
                     assert dbox['x']+dbox['width']<=w-19,(theme,w,path,dbox)
                     expect(page.locator('.footer-action').get_by_role('link',name='Become a volunteer')).to_have_count(1)
+                    assert page.locator('#navigation > a').all_text_contents()==['Home','About us','Our work','Gallery','Events','Contact']
+                    if settings.get('social_links'):
+                        expect(page.locator('.social-header .social-icon')).to_have_count(len(settings['social_links']))
+                        expect(page.locator('.social-footer .social-icon')).to_have_count(len(settings['social_links']))
 
                     no_overflow(page,(theme,w,path))
                     if path in ('volunteer','internship-program','contact','partnerships'):
@@ -151,9 +155,12 @@ try:
                         members=json.loads((ROOT/'content/team.json').read_text())['members']
                         expect(page.locator('.team-member')).to_have_count(len(members))
                         expect(page.locator('.team-member .placeholder')).to_have_count(0)
+                        expect(page.locator('.team-testimony')).to_have_count(sum(bool(str(m.get('testimony') or '').strip()) for m in members))
                         assert page.locator('.team-member h3').all_text_contents()==[m['name'] for m in members]
                         for card,member in zip(page.locator('.team-member').all(),members):
                             expect(card.locator('.team-photo')).to_have_count(1 if member.get('image') else 0)
+                            if str(member.get('testimony') or '').strip():
+                                expect(card.locator('.team-testimony p')).to_have_text(member['testimony'].strip())
                         if theme=='editorial': screenshot(page,f'team-{w}.png')
                     if path=='admin':
                         expect(page.get_by_role('link',name='Sign in to Pages CMS')).to_have_attribute('href','https://app.pagescms.org/')

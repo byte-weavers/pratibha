@@ -152,21 +152,25 @@
         },
         {
           "name": "impact",
-          "label": "Impact",
+          "label": "Our reach — impact numbers",
           "type": "object",
           "list": true,
           "fields": [
             {
               "name": "value",
-              "label": "Value",
-              "type": "string"
+              "label": "Reach number (e.g. 35,000+)",
+              "type": "string",
+              "required": true,
+              "description": "Enter the display value, including commas or + if needed."
             },
             {
               "name": "label",
-              "label": "Label",
-              "type": "string"
+              "label": "Category (e.g. Children)",
+              "type": "string",
+              "required": true
             }
-          ]
+          ],
+          "description": "Update, add, remove or reorder the homepage counters as the foundation’s reach changes. Enter the exact public value and its label; saving publishes through the normal website build. Example: 35,000+ / Children."
         }
       ]
     },

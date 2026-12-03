@@ -83,6 +83,18 @@ try:
                         expect(page.locator('.social-footer .social-icon')).to_have_count(len(settings['social_links']))
 
                     no_overflow(page,(theme,w,path))
+                    # Compact layout budget for every generated page, across all themes.
+                    sections=page.locator('main .section:visible').evaluate_all("""els=>els.map(el=>{const s=getComputedStyle(el);return [el.className,parseFloat(s.paddingTop),parseFloat(s.paddingBottom)]})""")
+                    for name,top,bottom in sections:
+                        assert 0<=top<=44.1 and 0<=bottom<=44.1,(theme,w,path,name,top,bottom)
+                    if path:
+                        head_padding=page.locator('.page-head').evaluate("(el)=>parseFloat(getComputedStyle(el).paddingTop)")
+                        assert head_padding<=34.1,(theme,w,path,head_padding)
+                    if path=='donate':
+                        expect(page.locator('.donation-panel')).to_be_visible()
+                        expect(page.locator('.donation-panel .actions a')).to_have_count(2)
+                    if theme=='editorial' and path:
+                        screenshot(page,f'compact-{path}-{w}.png')
                     if path in ('volunteer','internship-program','contact','partnerships'):
                         form=page.locator('main .website-form')
                         expect(form).to_have_count(1)
@@ -215,8 +227,10 @@ try:
                             assert page.locator('.program-image img').first.evaluate("(el)=>getComputedStyle(el).objectFit")=='contain'
                         config=json.loads((ROOT/'content/settings.json').read_text())
                         impact=page.locator('.impact-stat')
-                        expect(impact).to_have_count(len(config['impact']))
-                        assert impact.locator('.impact-value').all_text_contents()==[str(x['value']) for x in config['impact']]
+                        valid_impact=[x for x in (config.get('impact') or []) if x.get('value') is not None and str(x['value']).strip() and str(x.get('label') or '').strip()]
+                        expect(impact).to_have_count(len(valid_impact))
+                        assert impact.locator('.impact-value').all_text_contents()==[str(x['value']).strip() for x in valid_impact]
+                        assert impact.locator('.impact-label').all_text_contents()==[str(x['label']).strip() for x in valid_impact]
                         expect(page.locator('.supporter-tile')).to_have_count(len(config['supporters']))
                         assert page.locator('.supporter-name').all_text_contents()==[x['name'] for x in config['supporters']]
                         expect(page.locator('.hero-slide.is-active img')).to_be_visible()

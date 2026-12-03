@@ -370,3 +370,26 @@ for p in D.rglob('index.html'):
             assert markup.count('class="social-icon"')>=2,p
             assert target in unescape(markup),p
 print('PASS: simplified navigation, editable optional team testimonies and social links')
+
+# Reach values are CMS-owned, with no fixed figures in the generator.
+reach=next(x for x in next(x for x in config['content'] if x['name']=='settings')['fields'] if x['name']=='impact')
+assert reach['list'] is True and all(x.get('required') for x in reach['fields'])
+assert 'assets/spacing.css?' in (D/'index.html').read_text()
+with tempfile.TemporaryDirectory() as folder:
+    temp=Path(folder)
+    for name in ('content','assets','scripts'):
+        shutil.copytree(R/name,temp/name)
+    (temp/'uploads').mkdir()
+    path=temp/'content/settings.json'
+    changed=json.loads(path.read_text())
+    changed['impact']=[{'value':'40,000+','label':'Children'},{'value':'1,200','label':'Women'},{'value':'0','label':'New category'},{'label':'Incomplete'}]
+    path.write_text(json.dumps(changed),encoding='utf-8')
+    subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
+    html=(temp/'dist/index.html').read_text()
+    assert html.count('class="impact-stat"')==3
+    assert 'data-count="40000" data-suffix="+">40,000+' in html
+    assert 'data-count="1200" data-suffix="">1,200' in html
+    assert 'data-count="0" data-suffix="">0' in html
+    assert 'New category' in html and 'Incomplete' not in html
+    assert '33,500+' not in html
+print('PASS: CMS reach updates, new categories and compact shared stylesheet')

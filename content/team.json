@@ -6,37 +6,31 @@
       "name": "Sachin",
       "role": "Founder",
       "image": "/uploads/original/1b3b6d72696b-4.webp",
-      "testimony": ""
+      "testimony": "Add the team member’s approved personal statement. It appears below their photograph, name and role. Leave blank to hide the testimony."
     },
     {
       "name": "Nija",
-      "role": "Project Manager",
-      "testimony": ""
+      "role": "Project Manager"
     },
     {
       "name": "Shilpa",
-      "role": "Legal Consultant",
-      "testimony": ""
+      "role": "Legal Consultant"
     },
     {
       "name": "Aditi",
-      "role": "Project Coordinator",
-      "testimony": ""
+      "role": "Project Coordinator"
     },
     {
       "name": "Neha",
-      "role": "Graphic Media Coordinator",
-      "testimony": ""
+      "role": "Graphic Media Coordinator"
     },
     {
       "name": "Yatin",
-      "role": "HR Consultant",
-      "testimony": ""
+      "role": "HR Consultant"
     },
     {
       "name": "Dhruv",
-      "role": "Communication Consultant",
-      "testimony": ""
+      "role": "Communication Consultant"
     }
   ]
 }

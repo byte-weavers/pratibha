@@ -14,7 +14,7 @@ Reviewed 2026-12-02 against publicly accessible original pages and current repos
 | Internship application | OPEN | Original https://pratibhafoundation.org/internship-program/ includes name, address, number, qualification, university, duration and start date. Preview links to original form; independent submission replacement still requires activation and testing. |
 | Contact form | OPEN | Original https://pratibhafoundation.org/contact/ includes name, email, number and submission fields; preview links to original form and email until independent form configured. |
 | Donation checkout | OPEN | Exact original URL retained, but recipient, live checkout and receipts not independently verified. No payment attempted. |
-| Social media | OPEN | Original references social media; exact accounts and destination URLs require confirmation. CMS supports links. |
+| Social media | IMPLEMENTED | Exact Facebook, Instagram, LinkedIn and X anchors recovered from original home/contact HTML on 3 December 2026 (audit run 47165420645); header/footer icons and CMS links added. Account ownership and platform-side availability still require owner confirmation. |
 | Historic painting event | Intentional difference | Original homepage promotes 25 December 2025 competition; new site records it as past, no active registration. Confirm archive and whether new event is planned. |
 | Slider and story imagery | REVIEW | Existing original images plus temporary illustrated test slides preserved per owner content freeze; verify remove test slides before production, and compare original story/slider imagery and copy in detail. |
 | Search and responsive UI | Present | Automated site and browser tests; direct visual comparison and accessibility review remain pending. |

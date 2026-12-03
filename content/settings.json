@@ -54,5 +54,23 @@
       "value": "850+",
       "label": "Volunteers"
     }
+  ],
+  "social_links": [
+    {
+      "label": "Facebook",
+      "url": "https://facebook.com/pratibhafoundation"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/pratibhango/"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/pratibha-foundation---india/"
+    },
+    {
+      "label": "X (Twitter)",
+      "url": "https://x.com/NgoPratibha"
+    }
   ]
 }

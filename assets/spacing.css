@@ -91,6 +91,8 @@ body[data-theme] main .website-form-entry h3{
 }
 body[data-theme] main .website-form-entry>p{max-width:72ch}
 body[data-theme] main .website-fields{align-items:start}
+/* Fieldset's browser-default inline margin creates a 2px misalignment. */
+body[data-theme] main .website-fields>.website-days{margin:0;min-width:0}
 body[data-theme] main .contact-grid{gap:var(--card-gap)}
 body[data-theme] main .contact-grid .panel{min-width:0}
 body[data-theme] main .programme-layout{max-width:1320px}

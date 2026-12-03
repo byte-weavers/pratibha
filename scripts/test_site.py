@@ -411,3 +411,21 @@ assert 'body[data-theme="editorial"] .hybrid-hero{' in style
 assert 'class="hero hybrid-hero"' in (D/'index.html').read_text()
 assert all('class="hero hybrid-hero"' not in p.read_text() for p in D.rglob('index.html') if p.parent!=D)
 print('PASS: local world map asset, low-opacity land silhouette and homepage-only hero scope')
+
+# Original portrait restoration provenance: check the migration inventory itself,
+# while allowing future CMS edits/removal rather than locking member image fields.
+import hashlib
+mapping=json.loads((R/'docs/team-portrait-mapping.json').read_text())
+inventory=json.loads((R/'docs/original-media-inventory.json').read_text())
+migration=json.loads((R/'docs/media-migration-report.json').read_text())['assets']
+assert len(mapping['members'])==7
+assert len({m['local'] for m in mapping['members']})==7
+for member in mapping['members']:
+    named=[x for x in inventory['media'] if x['page']=='team/' and x['heading']==member['name']]
+    assert len(named)==1 and named[0]['images'][0]['url']==member['source']
+    asset=migration[member['source']]
+    assert asset['local']==member['local'] and asset['sha256']==member['sha256']
+    local=R/member['local'].lstrip('/')
+    assert local.is_file() and local.stat().st_size==member['bytes']
+    assert hashlib.sha256(local.read_bytes()).hexdigest()==member['sha256']
+print('PASS: seven unique original team portrait source mappings and migrated asset hashes')

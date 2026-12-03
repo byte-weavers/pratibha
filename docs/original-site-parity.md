@@ -9,7 +9,7 @@ Reviewed 2026-12-02 against publicly accessible original pages and current repos
 | Programmes | Main content represented | Original mission, learning models/activities, approach and objectives retained as edited prose. Not a verbatim text migration. |
 | Impact and supporters | Present | Existing four counts and seven logos in settings; owner to verify figures and logo labels. |
 | Gallery | Present | Original 15 albums / 82 photos migrated; gallery bulk upload supported. |
-| Team photographs | Intentional difference | Removed at owner's request. Optional CMS images remain supported. |
+| Team photographs | Restored | All seven portraits mapped by the named original team-page widgets to the already migrated local WebP assets. Optional CMS images and testimonies remain editable. |
 | Volunteer application | OPEN | Original https://pratibhafoundation.org/volunteer/ includes name, address, number, qualifications, organisation, availability and skills. Preview links to original form, with email fallback. Foundation-owned draft setup ready; activate and test before cutover. |
 | Internship application | OPEN | Original https://pratibhafoundation.org/internship-program/ includes name, address, number, qualification, university, duration and start date. Preview links to original form; independent submission replacement still requires activation and testing. |
 | Contact form | OPEN | Original https://pratibhafoundation.org/contact/ includes name, email, number and submission fields; preview links to original form and email until independent form configured. |

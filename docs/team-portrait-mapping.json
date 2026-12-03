@@ -1,0 +1,55 @@
+{
+  "source": "https://pratibhafoundation.org/team/",
+  "evidence": "docs/original-media-inventory.json (original named widget/image association); docs/media-migration-report.json (downloaded local files and SHA-256).",
+  "members": [
+    {
+      "name": "Sachin",
+      "source": "https://pratibhafoundation.org/wp-content/uploads/2024/09/1.png",
+      "local": "/uploads/original/046d697c6ce6-1.webp",
+      "sha256": "8affe0889eac067bd3c1df0c4d617afd89d05b658639c97b4fc23da08dd32448",
+      "bytes": 38902
+    },
+    {
+      "name": "Nija",
+      "source": "https://pratibhafoundation.org/wp-content/uploads/2024/09/6.png",
+      "local": "/uploads/original/7654ab324aab-6.webp",
+      "sha256": "995b6a205e5ee240a44dcd3d3237017dfd698fc8cb9d6c20711f05c663fae869",
+      "bytes": 18154
+    },
+    {
+      "name": "Shilpa",
+      "source": "https://pratibhafoundation.org/wp-content/uploads/2024/09/5.png",
+      "local": "/uploads/original/15985c0542b1-5.webp",
+      "sha256": "b42f67909f7961aec70e5d52064e8b4280cf1eeca5ef2cf11326ecc301c298f6",
+      "bytes": 33354
+    },
+    {
+      "name": "Aditi",
+      "source": "https://pratibhafoundation.org/wp-content/uploads/2025/01/pratibha.png",
+      "local": "/uploads/original/cea1af485793-pratibha.webp",
+      "sha256": "54b2dff251518020ccb0203648b8295ef10ac8b1688f0d3b093626bd2e4f6beb",
+      "bytes": 28686
+    },
+    {
+      "name": "Neha",
+      "source": "https://pratibhafoundation.org/wp-content/uploads/2024/09/7.png",
+      "local": "/uploads/original/89534b76bd25-7.webp",
+      "sha256": "c4bd82c99e25ee5d31e922d17da2bdc2f6c693c567aab3010f7df9efbdb57720",
+      "bytes": 15410
+    },
+    {
+      "name": "Yatin",
+      "source": "https://pratibhafoundation.org/wp-content/uploads/2024/09/4.png",
+      "local": "/uploads/original/1b3b6d72696b-4.webp",
+      "sha256": "b500276fd340103265342db774bb5345da85a63034bdff67e704163cf5e95880",
+      "bytes": 39306
+    },
+    {
+      "name": "Dhruv",
+      "source": "https://pratibhafoundation.org/wp-content/uploads/2024/09/3.png",
+      "local": "/uploads/original/3da4b3695322-3.webp",
+      "sha256": "992f2800bca8db683d054851f3e7718b8c0cb75c55d8d6d3b083566d1af24e2f",
+      "bytes": 29218
+    }
+  ]
+}

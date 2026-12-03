@@ -43,7 +43,7 @@ assert page.count('fetchpriority=high')>=1 and page.count('data-src="')<=n-1
 assert 'class="hero-site-heading"' in page and 'class="hybrid-hero"' not in page # combined class is hero hybrid-hero
 assert page.count('hero-slide is-active')==min(1,n)
 settings=json.loads((R/'content/settings.json').read_text())
-assert settings.get('theme','roots') in ('roots','hope','editorial','simple')
+assert settings.get('theme','roots') in ('roots','hope','editorial','master')
 assert 'assets/themes.css?' in page and 'class="theme-preview"' not in page
 assert f'data-theme="{settings.get("theme","editorial")}"' in page
 assert (D/'uploads/slider-test-education.svg').is_file()
@@ -382,15 +382,15 @@ with tempfile.TemporaryDirectory() as folder:
     (temp/'uploads').mkdir()
     path=temp/'content/settings.json'
     changed=json.loads(path.read_text())
-    changed['theme']='simple'
+    changed['theme']='master'
     changed['impact']=[{'value':'40,000+','label':'Children'},{'value':'1,200','label':'Women'},{'value':'0','label':'New category'},{'label':'Incomplete'}]
     path.write_text(json.dumps(changed),encoding='utf-8')
     subprocess.run([sys.executable,str(temp/'scripts/build.py')],check=True,capture_output=True)
     html=(temp/'dist/index.html').read_text()
     assert html.count('class="impact-stat"')==3
-    assert 'data-theme="simple"' in html
-    assert all('data-theme="simple"' in p.read_text() for p in (temp/'dist').rglob('index.html'))
-    assert (temp/'dist/assets/simple.css').is_file()
+    assert 'data-theme="master"' in html
+    assert all('data-theme="master"' in p.read_text() for p in (temp/'dist').rglob('index.html'))
+    assert (temp/'dist/assets/master.css').is_file()
     assert 'data-count="40000" data-suffix="+">40,000+' in html
     assert 'data-count="1200" data-suffix="">1,200' in html
     assert 'data-count="0" data-suffix="">0' in html
@@ -436,9 +436,9 @@ print('PASS: seven unique original team portrait source mappings and migrated as
 
 # CMS and generator support the same four selectable themes.
 theme_field=next(x for x in next(x for x in config['content'] if x['name']=='settings')['fields'] if x['name']=='theme')
-assert [x['value'] for x in theme_field['options']['values']]==['roots','hope','editorial','simple']
-assert 'assets/simple.css?' in (D/'index.html').read_text()
-print('PASS: fourth CMS theme, Simple, static publishing and shared content')
+assert [x['value'] for x in theme_field['options']['values']]==['roots','hope','editorial','master']
+assert 'assets/master.css?' in (D/'index.html').read_text()
+print('PASS: fourth CMS theme, Master, static publishing and shared content')
 
 # All permanent native forms share one aligned heading-and-form section.
 for slug,spec in schema.items():
@@ -458,3 +458,5 @@ print('PASS: aligned form sections and full-row unpaired inputs, with existing b
 for p in D.rglob('index.html'):
     assert '<h2>We can’t help everyone, but everyone can help someone</h2>' in p.read_text(),p
 print('PASS: unchanged shared footer wording')
+
+assert not (D/'assets/simple.css').exists()

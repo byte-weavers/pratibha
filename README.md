@@ -38,7 +38,7 @@ test_site.py checks 17 page outputs, internal link and asset targets, heading pr
 
 ## Design comparison and CMS onboarding
 
-Four preview themes are supported: Community Roots, Bright Futures, Editorial and Simple (white, quiet green accents and minimal ornament). Use `?theme=roots`, `?theme=hope`, `?theme=editorial` or `?theme=simple` for individual page previews. CMS Website settings > Published website theme sets the actual site-wide default; no public theme switcher.
+Four preview themes are supported: Community Roots, Bright Futures, Editorial and Master (ivory, indigo, terracotta and serif headings). Use `?theme=roots`, `?theme=hope`, `?theme=editorial` or `?theme=master` for individual page previews. CMS Website settings > Published website theme sets the actual site-wide default; no public theme switcher.
 
 1. Visit https://app.pagescms.org/ and sign in using GitHub.
 2. Install/authorize the Pages CMS GitHub App for **byte-weavers/pratibha only**. This requires the repository owner's explicit approval.

@@ -21,7 +21,7 @@ pages=json.loads((DIST/'search-index.json').read_text())
 profile=os.environ.get('TEST_PROFILE','full')
 assert profile in ('full','fast')
 settings=json.loads((ROOT/'content/settings.json').read_text())
-themes=('roots','hope','editorial','simple') if profile=='full' else (settings.get('theme','editorial'),)
+themes=('roots','hope','editorial','master') if profile=='full' else (settings.get('theme','editorial'),)
 viewports=[(360,800),(768,1024),(1440,1000)] if profile=='full' else [(360,800),(1440,1000)]
 print(f'TEST_PROFILE={profile}; {len(themes)*len(viewports)*len(pages)} page-layout combinations',flush=True)
 def screenshot(page,name):
@@ -129,7 +129,7 @@ try:
                             assert item['wrap']=='balance',(theme,w,path,item)
                         if len(item['lines'])>1 and len(item['lines'][-1])==1:
                             wrap_audit.append(dict(theme=theme,width=w,page=path or 'home',**item))
-                    if path=='donate' and theme in ('editorial','simple'):
+                    if path=='donate' and theme in ('editorial','master'):
                         if profile=='full': page.locator('.footer-action').screenshot(path=str(OUT/f'footer-{theme}-{w}.png'))
 
                     # Compact layout budget for every generated page, across all themes.
@@ -149,11 +149,11 @@ try:
                         expect(page.locator('.donation-panel .actions a')).to_have_count(2)
                     if theme=='editorial' and path:
                         screenshot(page,f'compact-{path}-{w}.png')
-                    if theme=='simple':
-                        assert page.locator('body').evaluate('(el)=>getComputedStyle(el).backgroundColor')=='rgb(255, 255, 255)'
-                        assert page.locator('footer').evaluate('(el)=>getComputedStyle(el).backgroundColor')=='rgb(247, 249, 247)'
+                    if theme=='master':
+                        assert page.locator('body').evaluate('(el)=>getComputedStyle(el).backgroundColor')=='rgb(255, 253, 248)'
+                        assert page.locator('footer').evaluate('(el)=>getComputedStyle(el).backgroundColor')=='rgb(35, 35, 76)'
                         assert donation.evaluate('(el)=>getComputedStyle(el).color')=='rgb(255, 255, 255)'
-                        if path: screenshot(page,f'simple-{path}-{w}.png')
+                        if path: screenshot(page,f'master-{path}-{w}.png')
                     if path in ('volunteer','internship-program','contact','partnerships'):
                         form=page.locator('main .website-form')
                         expect(form).to_have_count(1)
@@ -177,7 +177,7 @@ try:
                             contact_heading=page.locator('.contact-details-section .section-head h2').bounding_box()
                             contact_grid=page.locator('.contact-grid').bounding_box()
                             assert contact_heading and contact_grid and abs(contact_heading['x']-contact_grid['x'])<=1
-                        if theme in ('editorial','simple'):
+                        if theme in ('editorial','master'):
                             screenshot(page,f'form-alignment-{theme}-{path}-{w}.png')
                         expect(form.get_by_label('Contact person' if path=='partnerships' else 'Full name')).to_be_visible()
                         expect(form.get_by_role('button')).to_have_count(1)
@@ -312,9 +312,10 @@ try:
                             screenshot(page,f'hero-world-map-{w}.png')
                         else:
                             assert 'world-map-overlay.svg' not in hero_background,(theme,w,hero_background)
-                        if theme=='simple':
+                        if theme=='master':
                             assert hero_background=='none'
-                            assert page.locator('.hero').evaluate('(el)=>getComputedStyle(el).backgroundColor')=='rgb(255, 255, 255)'
+                            assert page.locator('.hero').evaluate('(el)=>getComputedStyle(el).backgroundColor')=='rgb(248, 243, 233)'
+                            assert 'Georgia' in page.locator('.slide-message h2').first.evaluate('(el)=>getComputedStyle(el).fontFamily')
                             assert page.locator('.hero-slider').evaluate('(el)=>getComputedStyle(el).boxShadow')=='none'
                             assert page.locator('.impact-section').bounding_box()['y']<page.locator('.programme-section').bounding_box()['y']
                             expect(page.locator('.slide-message.is-active .actions a')).to_have_count(2)
@@ -395,8 +396,8 @@ try:
         page.goto(base+'?theme=hope')
         expect(page.locator('body')).to_have_attribute('data-theme','hope')
         expect(page.locator('.theme-preview')).to_have_count(0)
-        page.goto(base+'?theme=simple')
-        expect(page.locator('body')).to_have_attribute('data-theme','simple')
+        page.goto(base+'?theme=master')
+        expect(page.locator('body')).to_have_attribute('data-theme','master')
         page.evaluate("sessionStorage.setItem('prathibha-preview-theme','roots')")
         page.goto(base+'project/')
         expect(page.locator('body')).to_have_attribute('data-theme',default_theme)

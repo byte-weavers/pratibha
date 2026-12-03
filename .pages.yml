@@ -37,12 +37,12 @@
                 "label": "Editorial"
               },
               {
-                "value": "simple",
-                "label": "Simple"
+                "value": "master",
+                "label": "Master"
               }
             ]
           },
-          "description": "Choose the published website design. Simple uses a white background, restrained green accents, compact typography and minimal decoration. All themes use the same content and forms."
+          "description": "Choose the published website design. Master is the flagship ivory, indigo and terracotta design with refined serif headings. All themes use the same content and forms."
         },
         {
           "name": "name",

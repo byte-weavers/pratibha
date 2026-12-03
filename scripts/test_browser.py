@@ -216,6 +216,15 @@ try:
                             expect(quick).to_be_hidden()
                             if w>720: assert image['x']>copy['x']+copy['width']-1
                             else: assert image['y']>=copy['y']+copy['height']-1
+                        hero_background=page.locator('.hybrid-hero').evaluate("(el)=>getComputedStyle(el).backgroundImage")
+                        if theme=='editorial':
+                            assert hero_background.endswith('/assets/world-map-overlay.svg")'),(theme,w,hero_background)
+                            assert page.locator('.hybrid-hero').evaluate("""async el=>{const src=getComputedStyle(el).backgroundImage.slice(5,-2);const image=new Image();image.src=src;try{await image.decode();return image.naturalWidth===1080&&image.naturalHeight===435}catch{return false}}""")
+                            assert page.locator('.impact-section').evaluate("(el)=>getComputedStyle(el).backgroundImage")=='none'
+                            expect(page.locator('.slide-message.is-active .actions a').first).to_be_visible()
+                            screenshot(page,f'hero-world-map-{w}.png')
+                        else:
+                            assert 'world-map-overlay.svg' not in hero_background,(theme,w,hero_background)
                         if theme=='editorial':
                             assert page.locator('.hero').evaluate("(el)=>getComputedStyle(el).backgroundColor")=='rgb(19, 44, 64)'
                             assert page.locator('.impact-section').bounding_box()['y']<page.locator('.programme-section').bounding_box()['y']

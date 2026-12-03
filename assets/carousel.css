@@ -47,3 +47,19 @@ body[data-theme="editorial"] .home-purpose p{color:var(--ink)}
  body[data-theme] .home-purpose{padding-block:18px}
 }
 @media(prefers-reduced-motion:reduce){body[data-theme] .hybrid-hero .slide-message,body[data-theme] .hybrid-hero .hero-slide{transition:none!important}}
+
+/* Approved world-map watermark: Editorial homepage hero only.
+   Background paints below all content; no overlay captures pointer/focus,
+   no extra layout box and no third-party request. */
+body[data-theme="editorial"] .hybrid-hero{
+ background-image:url("world-map-overlay.svg");
+ background-repeat:no-repeat;
+ background-size:min(96%,1440px) auto;
+ background-position:center 35%;
+}
+@media(max-width:720px){
+ body[data-theme="editorial"] .hybrid-hero{
+  background-size:max(760px,175%) auto;
+  background-position:28% 32px;
+ }
+}

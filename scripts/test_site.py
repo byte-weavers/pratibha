@@ -393,3 +393,21 @@ with tempfile.TemporaryDirectory() as folder:
     assert 'New category' in html and 'Incomplete' not in html
     assert '33,500+' not in html
 print('PASS: CMS reach updates, new categories and compact shared stylesheet')
+
+# Approved hero watermark is local, decorative, and limited to the Editorial hero.
+from xml.etree import ElementTree as ET
+asset=D/'assets/world-map-overlay.svg'
+assert asset.is_file()
+root=ET.parse(asset).getroot()
+assert root.tag=='{http://www.w3.org/2000/svg}svg'
+assert root.attrib['viewBox']=='0 0 1080 435'
+shape=root.find('{http://www.w3.org/2000/svg}path')
+assert shape is not None and len(shape.attrib['d'])>10000
+assert shape.attrib['fill-opacity']=='.105'
+assert len(root)==1
+style=(D/'assets/carousel.css').read_text()
+assert style.count('background-image:url("world-map-overlay.svg")')==1
+assert 'body[data-theme="editorial"] .hybrid-hero{' in style
+assert 'class="hero hybrid-hero"' in (D/'index.html').read_text()
+assert all('class="hero hybrid-hero"' not in p.read_text() for p in D.rglob('index.html') if p.parent!=D)
+print('PASS: local world map asset, low-opacity land silhouette and homepage-only hero scope')

@@ -7,6 +7,24 @@
   "hours": "Monday–Saturday, 8 am–10 pm",
   "logo": "/uploads/original/3a1bc379affa-logo.webp",
   "donation_url": "https://rzp.io/l/t3OSu3Qa8",
+  "social_links": [
+    {
+      "label": "Facebook",
+      "url": "https://facebook.com/pratibhafoundation"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/pratibhango/"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/pratibha-foundation---india/"
+    },
+    {
+      "label": "X (Twitter)",
+      "url": "https://x.com/NgoPratibha"
+    }
+  ],
   "supporters": [
     {
       "name": "SBI",
@@ -39,7 +57,7 @@
   ],
   "impact": [
     {
-      "value": "33,500+",
+      "value": "35,000+",
       "label": "Children"
     },
     {
@@ -53,24 +71,6 @@
     {
       "value": "850+",
       "label": "Volunteers"
-    }
-  ],
-  "social_links": [
-    {
-      "label": "Facebook",
-      "url": "https://facebook.com/pratibhafoundation"
-    },
-    {
-      "label": "Instagram",
-      "url": "https://www.instagram.com/pratibhango/"
-    },
-    {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/company/pratibha-foundation---india/"
-    },
-    {
-      "label": "X (Twitter)",
-      "url": "https://x.com/NgoPratibha"
     }
   ]
 }
